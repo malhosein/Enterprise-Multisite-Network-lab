@@ -1,0 +1,109 @@
+! Enterprise Multi-Site Network Infrastructure Lab
+! Device label: EDGE-R1 | CLI hostname: EDGE-R1
+! Actual running configuration extracted from the included Packet Tracer file.
+! Credentials and device serial identifiers redacted for publication.
+! Documentation snapshot; redacted values are not executable configuration.
+!
+!
+version 15.1
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname EDGE-R1
+!
+!
+!
+!
+!
+!
+!
+!
+ip cef
+no ipv6 cef
+!
+!
+!
+!
+license udi pid CISCO2911/K9 sn [REDACTED]
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+spanning-tree mode pvst
+!
+!
+!
+!
+!
+!
+interface GigabitEthernet0/0
+ ip address 192.168.100.2 255.255.255.252
+ ip nat inside
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/1
+ ip address 203.0.113.2 255.255.255.252
+ ip nat outside
+ ip access-group INTERNET_IN in
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/2
+ description DMZ-NETWORK
+ ip address 192.168.70.1 255.255.255.0
+ ip nat inside
+ ip access-group DMZ_SECURITY in
+ duplex auto
+ speed auto
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+ip nat inside source list 1 interface GigabitEthernet0/1 overload
+ip nat inside source static tcp 192.168.70.10 80 203.0.113.2 80 
+ip nat inside source static tcp 192.168.70.10 443 203.0.113.2 443 
+ip classless
+ip route 0.0.0.0 0.0.0.0 203.0.113.1 
+ip route 192.168.0.0 255.255.0.0 192.168.100.1 
+!
+ip flow-export version 9
+!
+!
+access-list 1 permit 192.168.0.0 0.0.255.255
+ip access-list extended DMZ_SECURITY
+ deny ip 192.168.70.0 0.0.0.255 192.168.0.0 0.0.255.255
+ deny ip 192.168.70.0 0.0.0.255 10.0.0.0 0.255.255.255
+ permit ip 192.168.70.0 0.0.0.255 any
+ip access-list extended INTERNET_IN
+ permit tcp any host 203.0.113.2 eq www
+ permit tcp any host 203.0.113.2 eq 443
+ permit tcp any host 203.0.113.2 established
+ permit icmp any host 203.0.113.2 echo-reply
+ deny ip any any
+!
+!
+!
+!
+!
+line con 0
+!
+line aux 0
+!
+line vty 0 4
+ login
+!
+!
+!
+end
