@@ -34,12 +34,17 @@ IT Support Specialist | CCNA® Certified | SCE-Accredited Computer Engineer
 
 ## 🎬 Project Demo
 
-[![Watch the 4K Project Demo](media/thumbnail.jpg)](https://malhosein.github.io/Enterprise-Multisite-Network-lab/media/)
+<p align="center">
+  <a href="https://malhosein.github.io/Enterprise-Multisite-Network-lab/media/">
+    <img src="media/demo-cover.png" alt="Play the Enterprise Multi-Site Network Lab demo" width="900">
+  </a>
+</p>
 
-Choose your preferred narration language:
-
-- [🇸🇦 Arabic Audio — English Subtitles](https://malhosein.github.io/Enterprise-Multisite-Network-lab/media/?lang=ar)
-- [🇬🇧 English Audio — Arabic Subtitles](https://malhosein.github.io/Enterprise-Multisite-Network-lab/media/?lang=en)
+<p align="center">
+  <a href="https://malhosein.github.io/Enterprise-Multisite-Network-lab/media/?lang=ar"><img src="media/watch-ar.png" alt="Watch in Arabic with English subtitles" width="245"></a>
+  &nbsp;
+  <a href="https://malhosein.github.io/Enterprise-Multisite-Network-lab/media/?lang=en"><img src="media/watch-en.png" alt="Watch in English with Arabic subtitles" width="245"></a>
+</p>
 
 ---
 
