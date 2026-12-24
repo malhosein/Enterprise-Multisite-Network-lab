@@ -1,0 +1,22 @@
+# Private project files
+*.pkt
+!packet-tracer/enterprise-network.pkt
+*.pka
+*.pkz
+
+# Sensitive files
+configs/private/
+private/
+secrets/
+*.cfg
+*.conf
+.env
+.env.*
+*.key
+*.pem
+
+# Backup and temporary files
+*.bak
+.DS_Store
+Thumbs.db
+.vscode/
