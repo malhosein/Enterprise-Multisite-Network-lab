@@ -32,6 +32,17 @@ IT Support Specialist | CCNA® Certified | SCE-Accredited Computer Engineer
 
 ---
 
+## 🎬 Project Demo
+
+[![Watch the 4K Project Demo](media/thumbnail.jpg)](https://malhosein.github.io/Enterprise-Multisite-Network-lab/media/)
+
+Choose your preferred narration language:
+
+- [🇸🇦 Arabic Audio — English Subtitles](https://malhosein.github.io/Enterprise-Multisite-Network-lab/media/?lang=ar)
+- [🇬🇧 English Audio — Arabic Subtitles](https://malhosein.github.io/Enterprise-Multisite-Network-lab/media/?lang=en)
+
+---
+
 ## 🎯 Project Overview & Purpose
 
 As a Computer Engineer, CCNA-certified professional, and SCE-accredited engineer, I developed this project to translate networking knowledge into a complete, operational infrastructure scenario. Rather than configuring isolated protocols, I wanted to understand how multiple network technologies interact, how faults affect service availability, and how to prove that both connectivity and security controls work as intended.
