@@ -321,10 +321,12 @@ enterprise-multisite-network-lab/
 
 ## 👤 About the Author
 
-**Eng. Mohamed Al-Hosein**  
-Computer Engineering graduate | IT Support Specialist | Cisco CCNA® Certified | SCE-Accredited Computer Engineer
+**Eng. Mohamed Al-Hosein**
+IT Support Specialist | CCNA® Certified | SCE-Accredited Computer Engineer
 
-I am interested in IT Infrastructure, Networking, IT Support, and Systems Administration. I use hands-on projects like this one to strengthen my technical knowledge, develop structured problem-solving skills, and demonstrate practical engineering capability through reproducible work.
+A Computer Engineer and IT Support Specialist with hands-on experience in IT infrastructure, network operations, technical support, and system troubleshooting. My professional focus is on designing, implementing, securing, and maintaining reliable IT environments.
+
+I combine engineering knowledge with practical problem-solving skills, with a strong commitment to network reliability, operational efficiency, infrastructure security, and continuous professional development.
 
 [🌐 Professional Portfolio](https://malhosein.github.io/portfolio/) · [GitHub Profile](https://github.com/malhosein)
 
