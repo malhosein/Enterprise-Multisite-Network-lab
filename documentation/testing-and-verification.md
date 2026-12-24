@@ -37,7 +37,27 @@ The following results were recorded during implementation and final verification
 | V29 | Guest DNS resolution | Guest DHCP information and policy | External name resolution available | Not established; internal DNS blocked |
 | V30 | HQ switch secure management | SSH access verification during initial build | SSH remote management | Pass (initial phase) |
 
-## Original screenshot evidence
+## Evidence map
+
+These links connect the documented test scenarios to representative original captures. Earlier implementation captures remain clearly labeled.
+
+| Tests | Supporting captures |
+|---|---|
+| V01–V02: DHCP, DNS, services | [Finance dhcp renewal](../screenshots/05-network-services/finance-dhcp-renewal.png) · [Sales dhcp failure and recovery](../screenshots/09-testing/sales-dhcp-failure-and-recovery.png) · [Centralized dns resolution verification](../screenshots/05-network-services/centralized-dns-resolution-verification.png) · [Internal web service dns verification](../screenshots/05-network-services/internal-web-service-dns-verification.webp) |
+| V03–V05: routing and default route | [Final ospf neighbors](../screenshots/03-routing-and-wan/final-ospf-neighbors.png) · [Final hq routing table](../screenshots/03-routing-and-wan/final-hq-routing-table.png) · [Final branch1 routing table](../screenshots/03-routing-and-wan/final-branch1-routing-table.png) · [Final branch2 routing table](../screenshots/03-routing-and-wan/final-branch2-routing-table.png) |
+| V06–V07: WAN failover/recovery | [Ospf wan failover connectivity](../screenshots/03-routing-and-wan/ospf-wan-failover-connectivity.png) · [Ospf neighbor recovery](../screenshots/03-routing-and-wan/ospf-neighbor-recovery.png) |
+| V08–V11: LACP and STP | [Final sw2 etherchannel](../screenshots/04-switching-and-redundancy/final-sw2-etherchannel.png) · [Final sw3 etherchannel](../screenshots/04-switching-and-redundancy/final-sw3-etherchannel.png) · [Etherchannel member failure](../screenshots/04-switching-and-redundancy/etherchannel-member-failure.png) · [Etherchannel link recovery](../screenshots/04-switching-and-redundancy/etherchannel-link-recovery.png) · [Management failover success](../screenshots/04-switching-and-redundancy/management-failover-success.png) · [Management failover recovery](../screenshots/04-switching-and-redundancy/management-failover-recovery.png) |
+| V12–V13: outbound NAT | [It hr pat verification](../screenshots/07-nat-and-dmz/it-hr-pat-verification.png) · [Finance pat verification](../screenshots/07-nat-and-dmz/finance-pat-verification.png) · [Branch1 pat verification](../screenshots/07-nat-and-dmz/branch1-pat-verification.png) · [Branch2 pat verification](../screenshots/07-nat-and-dmz/branch2-pat-verification.png) · [Final nat statistics](../screenshots/07-nat-and-dmz/final-nat-statistics.png) |
+| V14–V18: DMZ and inbound filtering | [Dmz gateway connectivity](../screenshots/07-nat-and-dmz/dmz-gateway-connectivity.png) · [Public http portal](../screenshots/07-nat-and-dmz/public-http-portal.webp) · [Public https portal](../screenshots/07-nat-and-dmz/public-https-portal.webp) · [Dmz before acl](../screenshots/07-nat-and-dmz/dmz-before-acl.png) · [Dmz after acl isolation](../screenshots/07-nat-and-dmz/dmz-after-acl-isolation.png) · [Inbound icmp blocked](../screenshots/07-nat-and-dmz/inbound-icmp-blocked.png) · [Internal pat after edge acl](../screenshots/07-nat-and-dmz/internal-pat-after-edge-acl.png) |
+| V19–V20: department policies | [Sales acl retest](../screenshots/06-security-and-acls/sales-acl-retest.png) · [Finance to sales denied](../screenshots/06-security-and-acls/finance-to-sales-denied.png) · [Final hq security acls](../screenshots/06-security-and-acls/final-hq-security-acls.png) · [Final hq acl assignment](../screenshots/06-security-and-acls/final-hq-acl-assignment.png) · [Sales to finance intervlan ping](../screenshots/02-hq-and-branches/sales-to-finance-intervlan-ping.png) |
+| V21–V22: corporate Wi-Fi | [Corporate dhcp](../screenshots/08-wireless/corporate-dhcp.webp) · [Corporate gateway ping](../screenshots/08-wireless/corporate-gateway-ping.png) · [Corporate branch connectivity](../screenshots/08-wireless/corporate-branch-connectivity.png) · [Corporate internet connectivity](../screenshots/08-wireless/corporate-internet-connectivity.png) |
+| V23–V28: guest Wi-Fi | [Guest dhcp release renew](../screenshots/08-wireless/guest-dhcp-release-renew.png) · [Guest gateway ping](../screenshots/08-wireless/guest-gateway-ping.png) · [Guest internal server isolation](../screenshots/08-wireless/guest-internal-server-isolation.png) · [Guest corporate wifi isolation](../screenshots/08-wireless/guest-corporate-wifi-isolation.png) · [Guest branch isolation](../screenshots/08-wireless/guest-branch-isolation.png) · [Guest internet access](../screenshots/08-wireless/guest-internet-access.png) · [Guest pat verification](../screenshots/08-wireless/guest-pat-verification.png) |
+| V29: DNS limitation | [Guest dhcp release renew](../screenshots/08-wireless/guest-dhcp-release-renew.png) · [Guest dhcp pool](../screenshots/08-wireless/guest-dhcp-pool.png) |
+| V30: SSH (initial phase) | [Ssh remote management verification](../screenshots/06-security-and-acls/ssh-remote-management-verification.webp) |
+
+See the [full screenshot index](../screenshots/README.md) for all captures. The failover ping demonstrates connectivity, not the exact next hop. The guest DHCP pool and client captures reflect distinct observations; public DNS resolution remains unverified.
+
+## Selected original screenshot evidence
 
 ### Public web portal
 ![Public web portal on INTERNET-PC1](../screenshots/07-nat-and-dmz/public-http-portal.webp)

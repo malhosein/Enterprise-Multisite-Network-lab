@@ -19,22 +19,22 @@ IT Support Specialist | CCNA® Certified | SCE-Accredited Computer Engineer
 | Business Sites | Infrastructure | Network Design | Verification |
 |:---:|:---:|:---:|:---:|
 | **3** sites | **5** routers | **9** HQ VLANs | **30** documented test scenarios |
-| HQ + 2 branches | 6 switches + 2 APs | Redundant WAN and switching | 15 original screenshots |
+| HQ + 2 branches | 6 switches + 2 APs | Redundant WAN and switching | 88 original screenshots |
 | 4 HQ departments | 2 dedicated servers | Corporate & guest Wi-Fi, DMZ | 11 device configuration snapshots |
 
 **Project status:** Implemented and functionally verified in simulation, with known limitations documented.
 
 ## 🗺️ Final Network Topology
 
-[![Final implemented enterprise network topology](diagrams/network-topology.png)](diagrams/network-topology.png)
+[![High-resolution logical topology redraw of the implemented enterprise network](diagrams/network-topology.png)](diagrams/network-topology.png)
 
-*The actual Cisco Packet Tracer topology, organized into headquarters, two branch offices, a redundant WAN, enterprise edge, DMZ, simulated ISP, and wireless networks. Click the image to view it at full size.*
+*High-resolution logical redraw (3600 × 2340) of the implemented network. Click to view the full diagram. The [original final Cisco Packet Tracer screenshot](screenshots/01-network-topology/final-network-topology.png) is retained separately as implementation evidence.*
 
 ---
 
 ## 🎯 Project Overview & Purpose
 
-As a Computer Engineering graduate, CCNA-certified professional, and SCE-accredited engineer, I developed this project to translate networking knowledge into a complete, operational infrastructure scenario. Rather than configuring isolated protocols, I wanted to understand how multiple network technologies interact, how faults affect service availability, and how to prove that both connectivity and security controls work as intended.
+As a Computer Engineer, CCNA-certified professional, and SCE-accredited engineer, I developed this project to translate networking knowledge into a complete, operational infrastructure scenario. Rather than configuring isolated protocols, I wanted to understand how multiple network technologies interact, how faults affect service availability, and how to prove that both connectivity and security controls work as intended.
 
 The project simulates a company with a central headquarters, two remote offices, multiple departments, shared network services, internet-facing applications, and separate employee and visitor wireless networks.
 
@@ -217,6 +217,15 @@ The [complete verification matrix](documentation/testing-and-verification.md) co
 
 These paired tests demonstrate that the guest network is not merely connected: it follows the intended routed access policy.
 
+### Evidence: final routing and switching state
+
+| HQ OSPF neighbors | SW2 EtherChannel and interface status |
+|:---:|:---:|
+| ![HQ OSPF peers FULL](screenshots/03-routing-and-wan/final-ospf-neighbors.png) | ![Final SW2 LACP state](screenshots/04-switching-and-redundancy/final-etherchannel-peer-verification.png) |
+| Both branch adjacencies FULL | Po1(SU), both members bundled |
+
+**Targeted evidence:** [Management path failover](screenshots/04-switching-and-redundancy/management-failover-success.png) · [Single member failure](screenshots/04-switching-and-redundancy/etherchannel-member-failure.png) · [HQ ACL attachment](screenshots/06-security-and-acls/final-hq-acl-assignment.png) · [NAT statistics](screenshots/07-nat-and-dmz/final-nat-statistics.png) · [Internal DNS verification](screenshots/05-network-services/centralized-dns-resolution-verification.png).
+
 ### Representative verification commands
 
 | Area | Cisco IOS / Client Commands |
@@ -227,7 +236,7 @@ These paired tests demonstrate that the guest network is not merely connected: i
 | Security and NAT | `show access-lists` · `show ip nat translations` · `show ip nat statistics` |
 | Endpoint diagnostics | `ipconfig /all` · `ipconfig /renew` · `ping` |
 
-Additional original captures are organized in the [Screenshots folder](screenshots/).
+Additional original captures are organized in the [complete screenshot index](screenshots/README.md).
 
 ## 🛠️ Troubleshooting & Engineering Approach
 
@@ -292,7 +301,7 @@ enterprise-multisite-network-lab/
 │   ├── implementation-and-security.md
 │   ├── testing-and-verification.md
 │   └── troubleshooting.md
-└── screenshots/         # 9 topic folders, 15 original captures
+└── screenshots/         # 9 topic folders, 88 original captures
 ```
 
 | Resource | What You'll Find |
@@ -304,7 +313,7 @@ enterprise-multisite-network-lab/
 | [Implementation & Security](documentation/implementation-and-security.md) | Deployment sequence and security policies |
 | [Testing & Verification](documentation/testing-and-verification.md) | Complete test matrix and observed outcomes |
 | [Troubleshooting Journal](documentation/troubleshooting.md) | Actual faults, investigation, resolution, and retesting |
-| [Screenshots](screenshots/) | Original verification evidence and topology captures |
+| [Screenshots](screenshots/README.md) | Original verification evidence and topology captures |
 
 ## 🚀 How to Run the Lab
 
@@ -321,8 +330,7 @@ enterprise-multisite-network-lab/
 
 ## 👤 About the Author
 
-**Eng. Mohamed Al-Hosein**
-
+**Eng. Mohamed Al-Hosein**  
 IT Support Specialist | CCNA® Certified | SCE-Accredited Computer Engineer
 
 A Computer Engineer and IT Support Specialist with hands-on experience in IT infrastructure, network operations, technical support, and system troubleshooting. My professional focus is on designing, implementing, securing, and maintaining reliable IT environments.

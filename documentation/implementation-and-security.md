@@ -53,3 +53,16 @@ The HQ switches were configured for SSHv2, a local privileged administration acc
 - A production architecture would require further hardening, monitoring, redundancy, configuration backup practices and reviewed firewall policy.
 
 The published text configuration snapshots redact passwords, secret hashes and serial identifiers. The simulator file retains its original lab credentials and must never be used with real credentials.
+
+## Verified evidence
+
+| Control | Original capture |
+|---|---|
+| HQ policy and attachment | [Final hq security acls](../screenshots/06-security-and-acls/final-hq-security-acls.png) · [Final hq acl assignment](../screenshots/06-security-and-acls/final-hq-acl-assignment.png) |
+| EDGE policy and attachment | [Final edge security acls](../screenshots/06-security-and-acls/final-edge-security-acls.png) · [Final internet acl assignment](../screenshots/06-security-and-acls/final-internet-acl-assignment.png) · [Final dmz acl assignment](../screenshots/06-security-and-acls/final-dmz-acl-assignment.png) |
+| NAT configuration and activity | [Final nat rules verification](../screenshots/07-nat-and-dmz/final-nat-rules-verification.png) · [Final nat statistics](../screenshots/07-nat-and-dmz/final-nat-statistics.png) |
+| Guest DHCP and isolation | [Guest dhcp release renew](../screenshots/08-wireless/guest-dhcp-release-renew.png) · [Guest internal server isolation](../screenshots/08-wireless/guest-internal-server-isolation.png) · [Guest acl counters verification](../screenshots/08-wireless/guest-acl-counters-verification.png) |
+| DMZ before/after policy | [Dmz before acl](../screenshots/07-nat-and-dmz/dmz-before-acl.png) · [Dmz after acl isolation](../screenshots/07-nat-and-dmz/dmz-after-acl-isolation.png) |
+| Secure remote administration (initial phase) | [Ssh remote management verification](../screenshots/06-security-and-acls/ssh-remote-management-verification.webp) |
+
+The [complete screenshot index](../screenshots/README.md) identifies earlier snapshots separately from final policy captures. Port-security, BPDU Guard and other hardening commands are documented in the configuration snapshots; a separate port violation test is not claimed.

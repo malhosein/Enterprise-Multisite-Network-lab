@@ -78,4 +78,17 @@
 
 ## Final operational practice
 
-Configuration changes were saved on the relevant infrastructure devices. The working Packet Tracer project was then retained locally. Full configurations and credentials are excluded from the public case study.
+Configuration changes were saved on the relevant infrastructure devices. The working Packet Tracer project was then retained locally. Redacted running-configuration snapshots are included; sensitive values are excluded from the text snapshots.
+
+## Evidence by troubleshooting case
+
+| Case | Supporting captures |
+|---|---|
+| 1 — Finance DHCP | [Finance dhcp renewal](../screenshots/05-network-services/finance-dhcp-renewal.png) · [Finance pat verification](../screenshots/07-nat-and-dmz/finance-pat-verification.png) · [Initial finance acl policy verification](../screenshots/06-security-and-acls/initial-finance-acl-policy-verification.png) |
+| 2 — Sales DHCP | [Sales dhcp failure and recovery](../screenshots/09-testing/sales-dhcp-failure-and-recovery.png) · [Trunk vlan mismatch before correction](../screenshots/04-switching-and-redundancy/trunk-vlan-mismatch-before-correction.png) · [Final sw2 etherchannel](../screenshots/04-switching-and-redundancy/final-sw2-etherchannel.png) · [Sales acl retest](../screenshots/06-security-and-acls/sales-acl-retest.png) |
+| 3 — Branch default route | [Initial failed isp ping](../screenshots/09-testing/initial-failed-isp-ping.png) · [Ospf default route propagation](../screenshots/03-routing-and-wan/ospf-default-route-propagation.png) · [Branch default route resolved](../screenshots/09-testing/branch-default-route-resolved.png) · [Branch1 pat verification](../screenshots/07-nat-and-dmz/branch1-pat-verification.png) |
+| 4 — Management path | [Sw3 trunk state before peer correction](../screenshots/04-switching-and-redundancy/sw3-trunk-state-before-peer-correction.png) · [Management stp redundancy](../screenshots/04-switching-and-redundancy/management-stp-redundancy.png) · [Management failover success](../screenshots/04-switching-and-redundancy/management-failover-success.png) · [Management failover recovery](../screenshots/04-switching-and-redundancy/management-failover-recovery.png) |
+| 5 — DMZ restriction | [Dmz before acl](../screenshots/07-nat-and-dmz/dmz-before-acl.png) · [Dmz after acl isolation](../screenshots/07-nat-and-dmz/dmz-after-acl-isolation.png) · [Final dmz acl assignment](../screenshots/06-security-and-acls/final-dmz-acl-assignment.png) · [Public http portal](../screenshots/07-nat-and-dmz/public-http-portal.webp) · [Public https portal](../screenshots/07-nat-and-dmz/public-https-portal.webp) |
+| 6 — WAN failover | [Ospf wan failover connectivity](../screenshots/03-routing-and-wan/ospf-wan-failover-connectivity.png) · [Ospf neighbor recovery](../screenshots/03-routing-and-wan/ospf-neighbor-recovery.png) · [Final ospf neighbors](../screenshots/03-routing-and-wan/final-ospf-neighbors.png) |
+
+The failover ping supports reachability, while next-hop selection was recorded from CLI during the test. See the [complete evidence index](../screenshots/README.md).

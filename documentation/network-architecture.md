@@ -6,7 +6,9 @@
 
 Support the business requirements of a headquarters and two remote offices through a centralized service model, Layer 2 and Layer 3 path redundancy, department/guest segmentation and a controlled internet edge.
 
-![Implemented topology](../diagrams/network-topology.png)
+![High-resolution logical topology redraw](../diagrams/network-topology.png)
+
+*Logical redraw of the implemented network, with the original device relationships and VLAN/WAN labels preserved. See the [actual final Packet Tracer screenshot](../screenshots/01-network-topology/final-network-topology.png).*
 
 ## Logical architecture
 
@@ -79,3 +81,10 @@ Observed final spanning-tree state for VLAN 99: SW1 root; SW3 Po1 root forwardin
 HQ-SRV1 (192.168.60.10/24) centrally supplies DHCP for HQ departments and wireless clients, internal DNS and web services. HQ client subinterfaces relay DHCP requests to it. The internal A record maps hq-server.local to the server IP. The DMZ web service is hosted separately.
 
 The two APs use distinct SSIDs and WPA2-PSK/AES, with each attached to its own access VLAN. No wireless key or administrative credential is published.
+
+## Supporting evidence
+
+- [Final sw2 etherchannel](../screenshots/04-switching-and-redundancy/final-sw2-etherchannel.png) and [Final sw3 etherchannel](../screenshots/04-switching-and-redundancy/final-sw3-etherchannel.png).
+- [Final stp root bridge](../screenshots/04-switching-and-redundancy/final-stp-root-bridge.png) and [Final stp redundant path](../screenshots/04-switching-and-redundancy/final-stp-redundant-path.png); [Management stp redundancy](../screenshots/04-switching-and-redundancy/management-stp-redundancy.png).
+- [Final ospf neighbors](../screenshots/03-routing-and-wan/final-ospf-neighbors.png); [Final hq routing table](../screenshots/03-routing-and-wan/final-hq-routing-table.png).
+- [All screenshot evidence](../screenshots/README.md).
