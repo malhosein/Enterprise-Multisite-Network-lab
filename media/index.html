@@ -1,234 +1,483 @@
 <!doctype html>
+
 <html lang="en">
+
 <head>
+
 <meta charset="utf-8">
+
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+
 <meta name="color-scheme" content="dark light">
+
 <title>Enterprise Multi-Site Network Lab — Project Demo</title>
+
 <meta name="description" content="Bilingual project walkthrough with Arabic and English voiceovers, translated captions, and synchronized chapters.">
+
 <style>
 
+
+
 :root{color-scheme:dark;--bg:#0b1423;--surface:#111e30;--line:#31445c;--text:#f0f5fc;--muted:#b1c2d7;--accent:#a5f0cb;--blue:#aebfff;--radius:15px}
+
 *{box-sizing:border-box}
+
 html,body{margin:0;min-width:0;min-height:100%;background:var(--bg)}
+
 body{background:radial-gradient(ellipse at 86% -10%,#1d355b 0,transparent 46%),var(--bg);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.4;color:var(--text)}
+
 a{color:inherit;text-decoration:none}button,select{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,select:focus-visible,video:focus-visible{outline:2px solid var(--accent);outline-offset:3px}button[disabled]{cursor:wait;opacity:.65}[hidden]{display:none!important}
+
 .shell{width:min(1500px,100%);height:100vh;height:100dvh;min-height:400px;margin:auto;padding:clamp(10px,1.7vw,24px);display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:clamp(8px,1.2vh,15px)}
+
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0;border-bottom:1px solid var(--line);padding-bottom:10px}
+
 .brand{display:flex;align-items:center;gap:9px;color:var(--text);font-size:12px;line-height:1.2;font-weight:750;letter-spacing:.02em;white-space:nowrap}
+
 .brandmark{width:30px;height:30px;border-radius:8px;background:var(--accent);color:var(--bg);display:grid;place-items:center;font-size:22px;font-weight:800;flex:none}
+
 .navlink{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:12px;white-space:nowrap;padding:8px 9px;border:1px solid var(--line);border-radius:8px}
-.navlink:hover{color:var(--accent);border-color:var(--accent)}.navlink svg{width:13px;height:13px;stroke:currentColor;fill:none}
+
+.navlink:hover,.download:hover{color:var(--accent);border-color:var(--accent)}.navlink svg{width:13px;height:13px;stroke:currentColor;fill:none}
+
 main{min-width:0;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr);gap:12px}
+
 .intro{display:flex;justify-content:space-between;align-items:center;gap:14px;min-width:0}
+
 .intro h1{font-size:clamp(22px,2.35vw,36px);font-weight:750;line-height:1.2;letter-spacing:-.025em;margin:0 0 3px}
+
 .intro[dir=rtl] h1{letter-spacing:normal;line-height:1.35}
+
 .intro p{color:var(--muted);font-size:13px;margin:0}
+
 .tag{white-space:nowrap;color:var(--accent);border:1px solid #3c655d;background:#193b3b;border-radius:30px;font-size:11px;font-weight:750;padding:6px 9px;flex:none}
+
 .workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,260px);gap:12px;min-height:0;min-width:0}
+
 .player,.chapters{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);min-width:0;min-height:0}
+
 .player{display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
+
 .player-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 13px;min-width:0}
+
 .language-details{font-size:12px;color:var(--muted);font-weight:650;line-height:1.3}
+
 .select-label{display:block;color:var(--text);font-size:13px;font-weight:750;margin-bottom:2px}
+
 .language-toggle{display:inline-flex;gap:3px;padding:3px;border:1px solid var(--line);border-radius:10px;background:#0a1527;flex:none}
+
 .lang{border:0;background:transparent;color:var(--muted);padding:6px 13px;min-height:36px;min-width:70px;border-radius:7px;font-size:13px;font-weight:750;white-space:nowrap}
+
 .lang[aria-pressed=true]{background:var(--accent);color:#0a1c26}.lang[aria-pressed=false]:hover{background:#1e3450;color:white}
+
 .video-wrap{position:relative;display:grid;place-items:center;min-width:0;min-height:0;overflow:hidden;background:#050b15;isolation:isolate}
+
 .video-wrap video{display:block;width:100%;height:100%;min-width:0;min-height:0;object-fit:contain;background:#050b15}
+
 .play-overlay{position:absolute;z-index:2;top:50%;left:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:clamp(58px,7vw,88px);aspect-ratio:1;border:1.5px solid rgba(255,255,255,.65);border-radius:50%;background:rgba(6,15,29,.52);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 8px 35px #0005;transition:background .18s,transform .18s}
+
 .play-overlay:hover{background:rgba(27,58,79,.82);transform:translate(-50%,-50%) scale(1.06)}
+
 .play-overlay svg{width:38%;height:38%;margin-left:5%;fill:white}
+
 .video-wrap[data-loading=true] .play-overlay{display:none}
+
 .video-wrap[data-loading=true]::after{content:"";position:absolute;inset:0;pointer-events:none;background:rgba(8,17,32,.25)}
+
 .player-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 13px;font-size:12px;min-height:35px}
+
 .status{display:flex;align-items:center;gap:6px;color:var(--muted);min-width:0}
+
 .status-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}.status[data-error=true] .status-dot{background:#ffb5ad}.status[data-error=true]{color:#ffcec7}
+
+.download{display:inline-flex;align-items:center;gap:5px;color:var(--blue);font-weight:700;white-space:nowrap}
+
+.download svg{width:14px;height:14px;fill:none;stroke:currentColor}
+
 .chapters{display:grid;grid-template-rows:auto minmax(0,1fr);gap:8px;padding:13px 10px}
+
 .chapters h2{font-size:15px;line-height:1.3;margin:0 4px}
+
 .chapter-list{display:grid;grid-template-rows:repeat(8,minmax(0,1fr));gap:3px;min-height:0}
+
 .chapter{background:none;border:1px solid transparent;border-radius:8px;display:flex;align-items:center;gap:8px;text-align:start;min-width:0;min-height:0;padding:4px 7px}
+
 .chapter:hover{background:#1d3451}.chapter.active{background:#1d3b44;border-color:#44736b;color:#d4ffe9}
+
 .time{font-size:11px;font-weight:750;font-variant-numeric:tabular-nums;color:var(--blue);flex:none;min-width:34px}
+
 .chapter.active .time{color:var(--accent)}.chapter-name{font-size:12px;line-height:1.25;font-weight:650;overflow-wrap:anywhere}
+
 .chapter-select{display:none;width:100%;min-width:0;border:1px solid var(--line);background:#0a1527;border-radius:8px;padding:10px 12px;color:var(--text);font-size:14px;cursor:pointer}
+
 .projectbar{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:8px;min-width:0}
+
 .author{font-weight:750;font-size:13px;white-space:nowrap}.author-meta{font-size:11px;color:var(--muted)}.actions{display:flex;gap:8px;flex:none}
+
 .button{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);font-weight:700;font-size:12px;border-radius:8px;padding:7px 11px;white-space:nowrap}
+
 .button:hover{border-color:var(--accent);color:var(--accent)}.noscript{font-size:12px;padding:8px}
+
 @media(max-width:1030px),(max-height:650px){.chapter-list{display:none}.chapter-select{display:block}.chapters{align-content:start;grid-template-rows:auto auto;align-self:start;gap:7px}}
+
 @media(max-width:1100px) and (orientation:portrait){
-  .workspace{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;align-content:center;gap:12px}
-  .player{grid-template-rows:auto auto auto}
-  .video-wrap{aspect-ratio:16/9;max-height:calc(100dvh - 250px)}
-  .chapters{padding:10px 12px;align-self:auto;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto;align-items:center;gap:8px}
-  .chapters h2{font-size:13px;margin:0;white-space:nowrap}
-  .chapter-list{display:none}.chapter-select{display:block}
+
+.workspace{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;align-content:center;gap:12px}
+
+.player{grid-template-rows:auto auto auto}
+
+.video-wrap{aspect-ratio:16/9;max-height:calc(100dvh - 250px)}
+
+.chapters{padding:10px 12px;align-self:auto;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto;align-items:center;gap:8px}
+
+.chapters h2{font-size:13px;margin:0;white-space:nowrap}
+
+.chapter-list{display:none}.chapter-select{display:block}
+
 }
+
 @media(max-width:899px) and (orientation:landscape){.workspace{grid-template-columns:minmax(0,1fr) minmax(165px,22%)}.chapters{padding:9px}.chapter-select{font-size:12px;padding:8px 5px}}
+
 @media(max-width:580px){
-  .shell{padding:10px;gap:9px;min-height:360px}
-  .topbar{padding-bottom:7px}
-  .brand{font-size:11px}.brandmark{width:27px;height:27px}
-  main{gap:7px}.intro h1{font-size:clamp(18px,5.1vw,23px);margin:0}.intro{gap:5px;align-items:center}.intro p{display:none}
-  .tag{font-size:10px;padding:5px 6px}
-  .player-head{padding:8px 9px;gap:6px}.select-label{font-size:11px}.language-details{font-size:10px}.lang{padding:6px 8px;min-width:58px;min-height:36px;font-size:12px}
-  .player-footer{padding:7px 9px;font-size:11px}
-  .author-meta{display:none}.author{font-size:12px}.projectbar{padding-top:7px}
+
+.shell{padding:10px;gap:9px;min-height:360px}
+
+.topbar{padding-bottom:7px}
+
+.brand{font-size:11px}.brandmark{width:27px;height:27px}
+
+main{gap:7px}.intro h1{font-size:clamp(18px,5.1vw,23px);margin:0}.intro{gap:5px;align-items:center}.intro p{display:none}
+
+.tag{font-size:10px;padding:5px 6px}
+
+.player-head{padding:8px 9px;gap:6px}.select-label{font-size:11px}.language-details{font-size:10px}.lang{padding:6px 8px;min-width:58px;min-height:36px;font-size:12px}
+
+.player-footer{padding:7px 9px;font-size:11px}
+
+.author-meta{display:none}.author{font-size:12px}.projectbar{padding-top:7px}
+
 }
+
 @media(max-height:570px) and (orientation:portrait){
-  .workspace{grid-template-rows:minmax(0,1fr) auto;align-content:stretch;gap:8px}
-  .player{grid-template-rows:auto minmax(0,1fr) auto}
-  .video-wrap{aspect-ratio:auto;max-height:none}
-  .intro h1{font-size:18px}
-  .chapters{padding:6px 9px}.chapter-select{padding:8px;font-size:12px}
+
+.workspace{grid-template-rows:minmax(0,1fr) auto;align-content:stretch;gap:8px}
+
+.player{grid-template-rows:auto minmax(0,1fr) auto}
+
+.video-wrap{aspect-ratio:auto;max-height:none}
+
+.intro h1{font-size:18px}
+
+.chapters{padding:6px 9px}.chapter-select{padding:8px;font-size:12px}
+
 }
+
 @media(max-width:350px){.tag{display:none}.language-details{font-size:10px}.player-head{gap:3px}.lang{padding-inline:6px;min-width:50px}}
+
 @media(max-height:520px) and (orientation:landscape){
-  .shell{min-height:245px;padding:7px 12px;gap:5px;grid-template-rows:auto minmax(0,1fr)}
-  .projectbar,.intro p,.intro .tag{display:none}
-  .topbar{padding-bottom:4px}.brandmark{width:24px;height:24px}.brand{font-size:10px}.navlink{padding:4px 8px;font-size:11px}
-  main{gap:5px}.intro h1{font-size:17px;margin:0}
-  .workspace{gap:8px;grid-template-columns:minmax(0,1fr) minmax(155px,23%)}
-  .player-head{padding:3px 8px}.select-label{font-size:11px}.language-details{font-size:10px}
-  .lang{min-height:29px;font-size:11px;padding:3px 9px}.player-footer{min-height:28px;padding:4px 8px;font-size:10px}
-  .chapter-select{font-size:12px}.chapters h2{font-size:13px}
-  .play-overlay{width:54px}
+
+.shell{min-height:245px;padding:7px 12px;gap:5px;grid-template-rows:auto minmax(0,1fr)}
+
+.projectbar,.intro p,.intro .tag{display:none}
+
+.topbar{padding-bottom:4px}.brandmark{width:24px;height:24px}.brand{font-size:10px}.navlink{padding:4px 8px;font-size:11px}
+
+main{gap:5px}.intro h1{font-size:17px;margin:0}
+
+.workspace{gap:8px;grid-template-columns:minmax(0,1fr) minmax(155px,23%)}
+
+.player-head{padding:3px 8px}.select-label{font-size:11px}.language-details{font-size:10px}
+
+.lang{min-height:29px;font-size:11px;padding:3px 9px}.player-footer{min-height:28px;padding:4px 8px;font-size:10px}
+
+.chapter-select{font-size:12px}.chapters h2{font-size:13px}
+
+.play-overlay{width:54px}
+
 }
+
 @media(max-height:300px) and (orientation:landscape){.intro{display:none}main{grid-template-rows:minmax(0,1fr)}.shell{min-height:225px}}
+
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
+
+
 @supports(padding:max(0px)){.shell{padding-left:max(clamp(10px,1.7vw,24px),env(safe-area-inset-left));padding-right:max(clamp(10px,1.7vw,24px),env(safe-area-inset-right));padding-bottom:max(9px,env(safe-area-inset-bottom));padding-top:max(9px,env(safe-area-inset-top))}}
+
 </style>
+
 </head>
+
 <body>
+
 <div class="shell">
+
 <header class="topbar">
-  <a class="brand" href="https://github.com/malhosein/Enterprise-Multisite-Network-lab" aria-label="Enterprise Network Lab GitHub repository"><span class="brandmark" aria-hidden="true">+</span><span>ENTERPRISE<br>NETWORK LAB</span></a>
-  <a class="navlink" id="repository" href="https://github.com/malhosein/Enterprise-Multisite-Network-lab">View repository <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+
+<a class="brand" href="https://github.com/malhosein/Enterprise-Multisite-Network-lab" aria-label="Enterprise Network Lab GitHub repository"><span class="brandmark" aria-hidden="true">+</span><span>ENTERPRISE<br>NETWORK LAB</span></a>
+
+<a class="navlink" id="repository" href="https://github.com/malhosein/Enterprise-Multisite-Network-lab">View repository <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+
 </header>
+
 <main id="main">
-  <div class="intro" id="intro" dir="ltr">
-    <div><h1 id="title">Enterprise Multi-Site Network Lab</h1><p id="description">A practical walkthrough of enterprise network design, security and verification.</p></div>
-    <span class="tag" id="quality">4K UHD · Project demo</span>
-  </div>
-  <div class="workspace">
-    <section class="player" aria-label="Project video">
-      <div class="player-head">
-        <div><span class="select-label" id="select-label">Audio &amp; captions</span><div class="language-details" id="details">Arabic audio · English captions</div></div>
-        <div class="language-toggle" role="group" aria-label="Choose narration language">
-          <button type="button" class="lang" data-lang="ar" lang="ar" aria-pressed="true">العربية</button>
-          <button type="button" class="lang" data-lang="en" lang="en" aria-pressed="false">English</button>
-        </div>
-      </div>
-      <div class="video-wrap" id="video-wrap"><video id="demo" controls controlsList="nodownload" playsinline preload="metadata" poster="thumbnail.jpg" src="demo-ar.mp4" aria-label="Enterprise network project walkthrough">Your browser does not support video playback. <a href="demo-ar.mp4">Download Arabic video</a> or <a href="demo-en.mp4">download English video</a>.</video>
-        <button class="play-overlay" id="play-overlay" type="button" aria-label="Play video"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M6 3.8 24 14 6 24.2Z"/></svg></button></div>
-      <div class="player-footer">
-        <div class="status" id="status" role="status" aria-live="polite"><span class="status-dot"></span><span id="status-text">Ready to play</span></div>
-      </div>
-      <noscript><p class="noscript">Arabic version is available above. <a href="demo-en.mp4">Watch the English version here.</a></p></noscript>
-    </section>
-    <aside class="chapters" id="chapters" dir="ltr"><h2 id="chapters-title">Chapters</h2><div class="chapter-list" id="chapter-list"></div><select class="chapter-select" id="chapter-select" aria-labelledby="chapters-title"></select></aside>
-  </div>
-  <div class="projectbar">
-    <div><div class="author">Eng.Mohamed Al-Hosein</div><div class="author-meta">IT Support Specialist · CCNA® Certified · SCE-Accredited Computer Engineer</div></div>
-    <div class="actions"><a class="button secondary" id="portfolio" href="https://malhosein.github.io/portfolio/">Portfolio</a></div>
-  </div>
-</main>
+
+<div class="intro" id="intro" dir="ltr">
+
+<div><h1 id="title">Enterprise Multi-Site Network Lab</h1><p id="description">A practical walkthrough of enterprise network design, security and verification.</p></div>
+
+<span class="tag" id="quality">4K UHD · Project demo</span>
+
 </div>
+
+<div class="workspace">
+
+<section class="player" aria-label="Project video">
+
+<div class="player-head">
+
+<div><span class="select-label" id="select-label">Audio &amp; captions</span><div class="language-details" id="details">Arabic audio · English captions</div></div>
+
+<div class="language-toggle" role="group" aria-label="Choose narration language">
+
+<button type="button" class="lang" data-lang="ar" lang="ar" aria-pressed="true">العربية</button>
+
+<button type="button" class="lang" data-lang="en" lang="en" aria-pressed="false">English</button>
+
+</div>
+
+</div>
+
+<div class="video-wrap" id="video-wrap"><video id="demo" controls playsinline preload="metadata" poster="thumbnail.jpg" src="demo-ar.mp4" aria-label="Enterprise network project walkthrough">Your browser does not support video playback. <a href="demo-ar.mp4">Download Arabic video</a> or <a href="demo-en.mp4">download English video</a>.</video>
+
+<button class="play-overlay" id="play-overlay" type="button" aria-label="Play video"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M6 3.8 24 14 6 24.2Z"/></svg></button></div>
+
+<div class="player-footer">
+
+<div class="status" id="status" role="status" aria-live="polite"><span class="status-dot"></span><span id="status-text">Ready to play</span></div>
+
+<a class="download" id="download" href="demo-ar.mp4" download="Enterprise-Network-Demo-AR.mp4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="download-text">Download video</span></a>
+
+</div>
+
+<noscript><p class="noscript">Arabic version is available above. <a href="demo-en.mp4">Watch the English version here.</a></p></noscript>
+
+</section>
+
+<aside class="chapters" id="chapters" dir="ltr"><h2 id="chapters-title">Chapters</h2><div class="chapter-list" id="chapter-list"></div><select class="chapter-select" id="chapter-select" aria-labelledby="chapters-title"></select></aside>
+
+</div>
+
+<div class="projectbar">
+
+<div><div class="author">Eng.Mohamed Al-Hosein</div><div class="author-meta">IT Support Specialist · CCNA® Certified · SCE-Accredited Computer Engineer</div></div>
+
+<div class="actions"><a class="button secondary" id="portfolio" href="https://malhosein.github.io/portfolio/">Portfolio</a></div>
+
+</div>
+
+</main>
+
+</div>
+
 <script>
+
 (() => {
-  "use strict";
-  const config={
-    ar:{src:"demo-ar.mp4",download:"Enterprise-Network-Demo-AR.mp4",times:[0,3.57,9.85,13.27,19.08,23.90,30.62,35.93,40.81,44.74,51.17,57.30,60.11,62.57,65.07,71.25,77.39,86.75,90.44]},
-    en:{src:"demo-en.mp4",download:"Enterprise-Network-Demo-EN.mp4",times:[0,3.86,9.15,12.58,19.63,24.60,31.58,36.56,40.58,44.0,50.62,56.30,59.96,63.25,67.12,72.01,78.18,87.44,91.40]}
-  };
-  const i18n={
-    ar:{title:"مختبر شبكة مؤسسية متعددة المواقع",description:"عرض عملي لتصميم الشبكات المؤسسية وتأمينها والتحقق من نتائج الاختبارات.",quality:"4K UHD · عرض المشروع",selection:"لغة الصوت والترجمة",details:"صوت عربي · ترجمة إنجليزية",ready:"جاهز للتشغيل",loading:"جاري تبديل اللغة…",error:"تعذّر تشغيل الفيديو. يمكنك تنزيل النسخة مباشرة.",chapters:"فصول الفيديو",portfolio:"الملف الشخصي",repository:"GitHub",play:"تشغيل الفيديو",labels:["سيناريو الشركة والتحدي","من الخبرة إلى التصميم","تقسيم الشبكة VLANs","التوجيه والاعتمادية","الأمان وDMZ","اختبارات التحقق","الأدلة والتوثيق","استكشاف المشروع"]},
-    en:{title:"Enterprise Multi-Site Network Lab",description:"A practical walkthrough of enterprise network design, security and verification.",quality:"4K UHD · Project demo",selection:"Audio & captions",details:"English audio · Arabic captions",ready:"Ready to play",loading:"Switching narration…",error:"Unable to play this video. Download it directly instead.",chapters:"Chapters",portfolio:"Portfolio",repository:"GitHub",play:"Play video",labels:["Company scenario & challenge","Experience to implementation","VLAN segmentation","Routing & resilience","Security & DMZ","Verification & failover","Evidence & documentation","Explore the project"]}
-  };
-  function mapTime(t,from,to){
-    const a=config[from].times,b=config[to].times;
-    if(!Number.isFinite(t)||t<=0)return 0;
-    if(t>=a[a.length-1])return b[b.length-1];
-    let i=a.findIndex((x,j)=>j<a.length-1 && t>=x && t<a[j+1]);
-    if(i<0)i=a.length-2;
-    const ratio=Math.max(0,Math.min(1,(t-a[i])/(a[i+1]-a[i])));
-    return b[i]+ratio*(b[i+1]-b[i]);
-  }
-  const byId=id=>document.getElementById(id);
-  const v=byId("demo"),wrap=byId("video-wrap"),status=byId("status"),statusText=byId("status-text");
-  const overlay=byId("play-overlay"),chapterSelect=byId("chapter-select");
-  const buttons=[...document.querySelectorAll(".lang")],chapterIndices=[0,3,5,6,9,11,15,17];
-  let lang="ar",pending=null,token=0,chapterButtons=[];
-  const fmt=t=>Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0");
-  const setStatus=(kind="ready")=>{statusText.textContent=i18n[lang][kind];status.dataset.error=String(kind==="error");wrap.dataset.loading=String(kind==="loading")};
-  function selectActive(){
-    const t=v.currentTime||0, times=config[lang].times;
-    let current=0;
-    chapterIndices.forEach((i,j)=>{if(t>=times[i]-.08)current=j});
-    chapterSelect.value=String(current);
-    chapterButtons.forEach((c,j)=>{c.classList.toggle("active",j===current);if(j===current)c.setAttribute("aria-current","true");else c.removeAttribute("aria-current")});
-  }
-  function updateOverlay(){overlay.hidden=!v.paused&&!v.ended;overlay.setAttribute("aria-label",i18n[lang].play)}
-  function jumpToChapter(j){
-    if(pending||!Number.isInteger(j)||j<0||j>=chapterIndices.length)return;
-    const target=config[lang].times[chapterIndices[j]];
-    if(Number.isFinite(v.duration)){v.currentTime=Math.min(target,v.duration);selectActive()}
-    else{v.addEventListener("loadedmetadata",()=>{v.currentTime=Math.min(target,v.duration);selectActive()},{once:true});v.load()}
-  }
-  function render(){
-    const l=i18n[lang]; document.documentElement.lang=lang;
-    byId("intro").dir=lang==="ar"?"rtl":"ltr";
-    byId("chapters").dir=lang==="ar"?"rtl":"ltr";
-    for(const [id,key] of Object.entries({title:"title",description:"description",quality:"quality","select-label":"selection",details:"details","chapters-title":"chapters",portfolio:"portfolio",repository:"repository"}))byId(id).textContent=l[key];
-    buttons.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lang===lang)));
-    const list=byId("chapter-list");list.replaceChildren();chapterSelect.replaceChildren();updateOverlay();
-    chapterButtons=chapterIndices.map((i,j)=>{
-      const c=document.createElement("button");c.type="button";c.className="chapter";
-      const time=document.createElement("span"),name=document.createElement("span");time.className="time";name.className="chapter-name";time.textContent=fmt(config[lang].times[i]);name.textContent=l.labels[j];c.append(time,name);
-      c.addEventListener("click",()=>jumpToChapter(j));
-      const opt=document.createElement("option");opt.value=String(j);opt.textContent=fmt(config[lang].times[i])+"  ·  "+l.labels[j];chapterSelect.append(opt);
-      list.append(c);return c;
-    });
-    selectActive();
-  }
-  async function switchLanguage(next){
-    if(next===lang||pending||!config[next])return;
-    const previous=lang,wasPlaying=!v.paused&&!v.ended,oldTime=v.currentTime||0,oldRate=v.playbackRate,oldVolume=v.volume,wasMuted=v.muted;
-    const target=mapTime(oldTime,previous,next);
-    const id=++token;pending={id,target};
-    v.pause();lang=next;render();setStatus("loading");buttons.forEach(b=>b.disabled=true);
-    try{
-      const ready=new Promise((resolve,reject)=>{
-        let timer;
-        const clean=()=>{clearTimeout(timer);v.removeEventListener("loadedmetadata",onMeta);v.removeEventListener("error",onError)};
-        const onMeta=()=>{clean();resolve()};
-        const onError=()=>{clean();reject(new Error("Video could not be loaded"))};
-        timer=setTimeout(onError,15000);v.addEventListener("loadedmetadata",onMeta,{once:true});v.addEventListener("error",onError,{once:true});
-      });
-      v.src=config[lang].src;v.load();await ready;
-      if(id!==token)return;
-      const duration=Number.isFinite(v.duration)?v.duration:config[lang].times.at(-1);
-      v.currentTime=Math.min(target,Math.max(0,duration-.04));v.playbackRate=oldRate;v.volume=oldVolume;v.muted=wasMuted;
-      setStatus();selectActive();
-      try{const url=new URL(location.href);url.searchParams.set("lang",lang);history.replaceState(null,"",url)}catch(e){}
-      if(wasPlaying)try{await v.play()}catch(e){}
-    }catch(e){setStatus("error")}
-    finally{if(id===token){pending=null;buttons.forEach(b=>b.disabled=false)}}
-  }
-  const requested=new URLSearchParams(location.search).get("lang");
-  if(requested==="en"){lang="en";v.src=config.en.src;}
-  render();setStatus();
-  buttons.forEach(b=>b.addEventListener("click",()=>switchLanguage(b.dataset.lang)));
-  overlay.addEventListener("click",()=>{if(!pending){if(v.ended)v.currentTime=0;try{const p=v.play();if(p&&p.catch)p.catch(()=>updateOverlay())}catch(e){updateOverlay()}}});
-  chapterSelect.addEventListener("change",()=>jumpToChapter(Number(chapterSelect.value)));
-  for(const event of ["play","playing","pause","ended","emptied","loadedmetadata"])v.addEventListener(event,updateOverlay);
-  v.addEventListener("timeupdate",selectActive);
-  v.addEventListener("seeked",selectActive);
-  v.addEventListener("loadedmetadata",()=>{if(!pending){setStatus();selectActive()}});
-  v.addEventListener("error",()=>setStatus("error"));
+
+"use strict";
+
+const config={
+
+ar:{src:"demo-ar.mp4",download:"Enterprise-Network-Demo-AR.mp4",times:[0,3.57,9.85,13.27,19.08,23.90,30.62,35.93,40.81,44.74,51.17,57.30,60.11,62.57,65.07,71.25,77.39,86.75,90.44]},
+
+en:{src:"demo-en.mp4",download:"Enterprise-Network-Demo-EN.mp4",times:[0,3.86,9.15,12.58,19.63,24.60,31.58,36.56,40.58,44.0,50.62,56.30,59.96,63.25,67.12,72.01,78.18,87.44,91.40]}
+
+};
+
+const i18n={
+
+ar:{title:"مختبر شبكة مؤسسية متعددة المواقع",description:"عرض عملي لتصميم الشبكات المؤسسية وتأمينها والتحقق من نتائج الاختبارات.",quality:"4K UHD · عرض المشروع",selection:"لغة الصوت والترجمة",details:"صوت عربي · ترجمة إنجليزية",ready:"جاهز للتشغيل",loading:"جاري تبديل اللغة…",error:"تعذّر تشغيل الفيديو. يمكنك تنزيل النسخة مباشرة.",download:"تنزيل الفيديو",chapters:"فصول الفيديو",portfolio:"الملف الشخصي",repository:"GitHub",play:"تشغيل الفيديو",labels:["سيناريو الشركة والتحدي","من الخبرة إلى التصميم","تقسيم الشبكة VLANs","التوجيه والاعتمادية","الأمان وDMZ","اختبارات التحقق","الأدلة والتوثيق","استكشاف المشروع"]},
+
+en:{title:"Enterprise Multi-Site Network Lab",description:"A practical walkthrough of enterprise network design, security and verification.",quality:"4K UHD · Project demo",selection:"Audio & captions",details:"English audio · Arabic captions",ready:"Ready to play",loading:"Switching narration…",error:"Unable to play this video. Download it directly instead.",download:"Download video",chapters:"Chapters",portfolio:"Portfolio",repository:"GitHub",play:"Play video",labels:["Company scenario & challenge","Experience to implementation","VLAN segmentation","Routing & resilience","Security & DMZ","Verification & failover","Evidence & documentation","Explore the project"]}
+
+};
+
+// Scene-based time mapping preserves the corresponding section rather than
+
+// simply using the same second when the two narrations have different lengths.
+
+function mapTime(t,from,to){
+
+const a=config[from].times,b=config[to].times;
+
+if(!Number.isFinite(t)||t<=0)return 0;
+
+if(t>=a[a.length-1])return b[b.length-1];
+
+let i=a.findIndex((x,j)=>j<a.length-1 && t>=x && t<a[j+1]);
+
+if(i<0)i=a.length-2;
+
+const ratio=Math.max(0,Math.min(1,(t-a[i])/(a[i+1]-a[i])));
+
+return b[i]+ratio*(b[i+1]-b[i]);
+
+}
+
+const byId=id=>document.getElementById(id);
+
+const v=byId("demo"),wrap=byId("video-wrap"),status=byId("status"),statusText=byId("status-text");
+
+const overlay=byId("play-overlay"),chapterSelect=byId("chapter-select");
+
+const buttons=[...document.querySelectorAll(".lang")],chapterIndices=[0,3,5,6,9,11,15,17];
+
+let lang="ar",pending=null,token=0,chapterButtons=[];
+
+const fmt=t=>Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0");
+
+const setStatus=(kind="ready")=>{statusText.textContent=i18n[lang][kind];status.dataset.error=String(kind==="error");wrap.dataset.loading=String(kind==="loading")};
+
+function selectActive(){
+
+const t=v.currentTime||0, times=config[lang].times;
+
+let current=0;
+
+chapterIndices.forEach((i,j)=>{if(t>=times[i]-.08)current=j});
+
+chapterSelect.value=String(current);
+
+chapterButtons.forEach((c,j)=>{c.classList.toggle("active",j===current);if(j===current)c.setAttribute("aria-current","true");else c.removeAttribute("aria-current")});
+
+}
+
+function updateOverlay(){overlay.hidden=!v.paused&&!v.ended;overlay.setAttribute("aria-label",i18n[lang].play)}
+
+function jumpToChapter(j){
+
+if(pending||!Number.isInteger(j)||j<0||j>=chapterIndices.length)return;
+
+const target=config[lang].times[chapterIndices[j]];
+
+if(Number.isFinite(v.duration)){v.currentTime=Math.min(target,v.duration);selectActive()}
+
+else{v.addEventListener("loadedmetadata",()=>{v.currentTime=Math.min(target,v.duration);selectActive()},{once:true});v.load()}
+
+}
+
+function render(){
+
+const l=i18n[lang]; document.documentElement.lang=lang;
+
+byId("intro").dir=lang==="ar"?"rtl":"ltr";
+
+byId("chapters").dir=lang==="ar"?"rtl":"ltr";
+
+for(const [id,key] of Object.entries({title:"title",description:"description",quality:"quality","select-label":"selection",details:"details","download-text":"download","chapters-title":"chapters",portfolio:"portfolio",repository:"repository"}))byId(id).textContent=l[key];
+
+buttons.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lang===lang)));
+
+const link=byId("download");link.href=config[lang].src;link.download=config[lang].download;
+
+const list=byId("chapter-list");list.replaceChildren();chapterSelect.replaceChildren();updateOverlay();
+
+chapterButtons=chapterIndices.map((i,j)=>{
+
+const c=document.createElement("button");c.type="button";c.className="chapter";
+
+const time=document.createElement("span"),name=document.createElement("span");time.className="time";name.className="chapter-name";time.textContent=fmt(config[lang].times[i]);name.textContent=l.labels[j];c.append(time,name);
+
+c.addEventListener("click",()=>jumpToChapter(j));
+
+const opt=document.createElement("option");opt.value=String(j);opt.textContent=fmt(config[lang].times[i])+" · "+l.labels[j];chapterSelect.append(opt);
+
+list.append(c);return c;
+
+});
+
+selectActive();
+
+}
+
+async function switchLanguage(next){
+
+if(next===lang||pending||!config[next])return;
+
+const previous=lang,wasPlaying=!v.paused&&!v.ended,oldTime=v.currentTime||0,oldRate=v.playbackRate,oldVolume=v.volume,wasMuted=v.muted;
+
+const target=mapTime(oldTime,previous,next);
+
+const id=++token;pending={id,target};
+
+v.pause();lang=next;render();setStatus("loading");buttons.forEach(b=>b.disabled=true);
+
+try{
+
+// Register listeners before changing the source; metadata is enough to seek.
+
+const ready=new Promise((resolve,reject)=>{
+
+let timer;
+
+const clean=()=>{clearTimeout(timer);v.removeEventListener("loadedmetadata",onMeta);v.removeEventListener("error",onError)};
+
+const onMeta=()=>{clean();resolve()};
+
+const onError=()=>{clean();reject(new Error("Video could not be loaded"))};
+
+timer=setTimeout(onError,15000);v.addEventListener("loadedmetadata",onMeta,{once:true});v.addEventListener("error",onError,{once:true});
+
+});
+
+v.src=config[lang].src;v.load();await ready;
+
+if(id!==token)return;
+
+const duration=Number.isFinite(v.duration)?v.duration:config[lang].times.at(-1);
+
+v.currentTime=Math.min(target,Math.max(0,duration-.04));v.playbackRate=oldRate;v.volume=oldVolume;v.muted=wasMuted;
+
+setStatus();selectActive();
+
+try{const url=new URL(location.href);url.searchParams.set("lang",lang);history.replaceState(null,"",url)}catch(e){}
+
+if(wasPlaying)try{await v.play()}catch(e){} // explicit play is always available
+
+}catch(e){setStatus("error")}
+
+finally{if(id===token){pending=null;buttons.forEach(b=>b.disabled=false)}}
+
+}
+
+// The Arabic narration is the default. A shared ?lang=en link opens English.
+
+const requested=new URLSearchParams(location.search).get("lang");
+
+if(requested==="en"){lang="en";v.src=config.en.src;}
+
+render();setStatus();
+
+buttons.forEach(b=>b.addEventListener("click",()=>switchLanguage(b.dataset.lang)));
+
+overlay.addEventListener("click",()=>{if(!pending){if(v.ended)v.currentTime=0;try{const p=v.play();if(p&&p.catch)p.catch(()=>updateOverlay())}catch(e){updateOverlay()}}});
+
+chapterSelect.addEventListener("change",()=>jumpToChapter(Number(chapterSelect.value)));
+
+for(const event of ["play","playing","pause","ended","emptied","loadedmetadata"])v.addEventListener(event,updateOverlay);
+
+v.addEventListener("timeupdate",selectActive);
+
+v.addEventListener("seeked",selectActive);
+
+v.addEventListener("loadedmetadata",()=>{if(!pending){setStatus();selectActive()}});
+
+v.addEventListener("error",()=>setStatus("error"));
+
 })();
+
 </script>
+
 </body>
+
 </html>
