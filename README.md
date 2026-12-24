@@ -1,69 +1,142 @@
-# Enterprise Multi-Site Network Infrastructure Lab
+# 🌐 Enterprise Multi-Site Network Infrastructure Lab
 
-**A simulated enterprise network designed, implemented, secured, and validated in Cisco Packet Tracer.**
+**Designing, securing, and validating a resilient enterprise network — from headquarters to branch offices and the internet edge.**
 
-**Author:** Eng. Mohamed Al-Hosein · IT Support Specialist | CCNA® Certified | SCE Accredited  
-[Professional portfolio](https://malhosein.github.io/portfolio/) · [GitHub profile](https://github.com/malhosein)
+A hands-on Cisco Packet Tracer project built to demonstrate practical skills in enterprise networking, infrastructure support, security, and systematic troubleshooting.
 
-`Cisco Packet Tracer` · `CCNA` · `Routing & Switching` · `Network Security` · `IT Infrastructure`
+**Designed, implemented, tested, and documented by Eng. Mohamed Al-Hosein**  
+IT Support Specialist | CCNA® Certified | SCE-Accredited Computer Engineer  
+[Professional Portfolio](https://malhosein.github.io/portfolio/) · [GitHub](https://github.com/malhosein)
+
+`Cisco Packet Tracer` · `Cisco IOS` · `Routing & Switching` · `Network Security` · `IT Infrastructure`
+
+**[📥 Download the Packet Tracer Project](packet-tracer/enterprise-network.pkt)** | [📚 Technical Documentation](documentation/) | [🧪 Verification Results](documentation/testing-and-verification.md)
 
 ---
 
-## Project at a glance
+## 📊 Project at a Glance
 
-| Scope | Implementation |
+| Business Sites | Infrastructure | Network Design | Verification |
+|:---:|:---:|:---:|:---:|
+| **3** sites | **5** routers | **9** HQ VLANs | **30** documented test scenarios |
+| HQ + 2 branches | 6 switches + 2 APs | Redundant WAN and switching | 15 original screenshots |
+| 4 HQ departments | 2 dedicated servers | Corporate & guest Wi-Fi, DMZ | 11 device configuration snapshots |
+
+**Project status:** Implemented and functionally verified in simulation, with known limitations documented.
+
+## 🗺️ Final Network Topology
+
+[![Final implemented enterprise network topology](diagrams/network-topology.png)](diagrams/network-topology.png)
+
+*The actual Cisco Packet Tracer topology, organized into headquarters, two branch offices, a redundant WAN, enterprise edge, DMZ, simulated ISP, and wireless networks. Click the image to view it at full size.*
+
+---
+
+## 🎯 Project Overview & Purpose
+
+As a Computer Engineering graduate, CCNA-certified professional, and SCE-accredited engineer, I developed this project to translate networking knowledge into a complete, operational infrastructure scenario. Rather than configuring isolated protocols, I wanted to understand how multiple network technologies interact, how faults affect service availability, and how to prove that both connectivity and security controls work as intended.
+
+The project simulates a company with a central headquarters, two remote offices, multiple departments, shared network services, internet-facing applications, and separate employee and visitor wireless networks.
+
+### What I set out to accomplish
+
+- **Design:** Build a coherent, structured addressing and VLAN plan with clear network boundaries.
+- **Connect:** Enable communication between authorized departments, branches, and centralized services.
+- **Protect:** Apply targeted traffic policies, secure device administration, and isolate guest and DMZ traffic.
+- **Maintain availability:** Provide alternative routed and switched paths and observe recovery when selected links fail.
+- **Operate:** Diagnose configuration problems using actual CLI outputs, correct them, and verify the results.
+- **Document:** Deliver a reproducible simulation, configuration snapshots, design documents, test evidence, and a troubleshooting journal.
+
+This is a self-directed portfolio lab focused on **IT Infrastructure, Network Support, IT Support, and Network Engineering**. It demonstrates an end-to-end engineering process rather than a collection of disconnected exercises.
+
+## 🏢 Business Requirements & Design Decisions
+
+| Business Requirement | Implemented Network Solution | Value |
+|---|---|---|
+| Separate business departments | VLANs for IT, HR, Finance, and Sales | Structured broadcast domains and controllable access |
+| Connect remote offices | Triangular WAN using OSPF area 0 | Dynamic route discovery and alternative paths |
+| Reduce disruption from link failures | STP, LACP EtherChannel, and redundant WAN links | Recovery through surviving paths |
+| Share core services across HQ | Centralized DHCP, DNS, web services, and DHCP relay | Consistent service administration |
+| Support secure administration | Management VLAN, SSHv2, and local authentication | Dedicated management addressing and encrypted sessions |
+| Enforce access restrictions | Extended ACLs and switch-port hardening | Reduced unauthorized routed access |
+| Provide external connectivity | Edge router, static default routing, and PAT | Shared simulated internet access |
+| Host a public-facing website | Routed DMZ and static TCP port forwarding | Dedicated public-service segment |
+| Serve employees and visitors | Separate corporate and guest wireless VLANs | Different access policies without sharing an internal user VLAN |
+
+## 🏗️ Architecture & Technical Implementation
+
+### 1. Headquarters: switching and segmentation
+
+The HQ LAN uses three interconnected Cisco 2960 switches and a Cisco 2911 router. IEEE 802.1Q trunks carry the VLANs, while Router-on-a-Stick subinterfaces provide inter-VLAN routing and default gateways.
+
+- Four departmental VLANs, dedicated server and management VLANs, wireless segments, and an edge-transit VLAN.
+- SW1 acts as the STP root for verified Sales and management VLANs.
+- SW2 and SW3 are connected using a two-member LACP EtherChannel (Po1).
+- STP selects an active forwarding path and prevents Layer 2 loops.
+
+During a deliberate EtherChannel failure, the alternative SW3 uplink became forwarding. Management connectivity recovered after STP convergence. After re-enabling Po1, both members were bundled again and the intended primary path was restored.
+
+### 2. Branch offices and WAN routing
+
+The HQ router and two branch routers form a **redundant WAN triangle** with three /30 point-to-point networks. OSPFv2 process 1, area 0, distributes internal routes across the sites.
+
+| Router | OSPF Router ID |
 |---|---|
-| Business locations | Headquarters and two branch offices |
-| Infrastructure | 5 routers, 6 switches, 2 wireless access points |
-| Network services | Centralized DHCP, DHCP relay, DNS, HTTP and HTTPS |
-| Resilience | Redundant WAN triangle, OSPF, STP and LACP EtherChannel |
-| Security | VLAN segmentation, extended ACLs, SSH, switch port security and isolated guest access |
-| Edge connectivity | PAT, static port forwarding, dedicated DMZ and simulated ISP |
-| Validation | Connectivity, routing, security policy, wireless and failover testing |
+| HQ (Router1) | 1.1.1.1 |
+| BR1-R1 | 2.2.2.2 |
+| BR2-R1 | 3.3.3.3 |
 
-## 1. Project overview
+The HQ router originates its static default route into OSPF so both branches dynamically learn the route toward the enterprise edge. The direct HQ-to-Branch 2 link was intentionally interrupted to verify alternative routing through Branch 1 and subsequently restored.
 
-This hands-on project models the infrastructure of a company operating a central headquarters and two geographically separate branches. The network provides departmental segmentation, shared services, resilient inter-site connectivity, controlled external access and separate corporate and guest wireless networks.
+See [Network Architecture](documentation/network-architecture.md) for the device inventory, interface mapping, and logical traffic flows.
 
-The goal was not simply to establish connectivity. It was to build a coherent network that reflects common business requirements, verify that its controls behave as intended, diagnose failures systematically, and document the resulting architecture.
+### 3. Centralized network services
 
-The project demonstrates practical skills relevant to **IT Support, Network Support, IT Infrastructure and Network Engineering**, including reading routing tables, diagnosing DHCP failures, reconciling trunk configurations, verifying access policies and recovering from link failures.
+The internal server **HQ-SRV1 (192.168.60.10)** provides DHCP, internal DNS, HTTP, and HTTPS. DHCP relay on the HQ router allows client VLANs to obtain their configurations from a centralized server.
 
-## 2. Business requirements
+- DHCP pools for the four HQ departments and both wireless VLANs.
+- DHCP relay with `ip helper-address`.
+- Internal DNS record: `hq-server.local`.
+- Internal HTTP access verified using the DNS name.
 
-| Requirement | Design response |
+This phase also demonstrated that successful DHCP acquisition depends on both correct relay configuration and the applicable ACL policy.
+
+### 4. Internet edge, PAT, and DMZ
+
+The enterprise edge router connects the internal network, a dedicated DMZ, and a simulated ISP.
+
+| Component | Role |
 |---|---|
-| Separate departmental traffic | VLANs for IT, HR, Finance and Sales |
-| Centralize administrative services | Dedicated server and management networks; centralized DHCP and DNS |
-| Connect remote offices | Three routed WAN links and single-area OSPF |
-| Maintain service after a link failure | Alternative WAN and switching paths; LACP and STP |
-| Reduce unauthorized access | Departmental ACLs, secure switch management, port security and guest isolation |
-| Provide external connectivity | Centralized edge router and PAT |
-| Publish a corporate website | Dedicated DMZ with HTTP/HTTPS static port forwarding |
-| Support wireless clients and visitors | Distinct corporate and guest SSIDs and VLANs |
-| Enable maintainable operations | Addressing plan, verification matrix and troubleshooting documentation |
+| EDGE-R1 | Internal-to-external forwarding, PAT overload, static TCP port translations, and ACL enforcement |
+| ISP-R1 | Simulated external routing |
+| DMZ-WEB1 | Public-facing HTTP/HTTPS server, 192.168.70.10 |
+| INTERNET-PC1 | External client, 198.51.100.10 |
 
-## 3. Network topology
+PAT translates internal client sources to the outside address `203.0.113.2`. Static port forwarding publishes TCP 80 and 443 to DMZ-WEB1. The DMZ ingress ACL denies initiation toward specified enterprise and WAN private networks, and the outside-facing ACL limits permitted inbound traffic.
 
-![Implemented enterprise network topology in Cisco Packet Tracer](diagrams/network-topology.png)
+| External HTTP access | External HTTPS access |
+|:---:|:---:|
+| ![Public HTTP portal from the simulated internet](screenshots/07-nat-and-dmz/public-http-portal.webp) | ![Public HTTPS portal from the simulated internet](screenshots/07-nat-and-dmz/public-https-portal.webp) |
+| TCP 80 via static PAT | TCP 443 via static PAT |
 
-*Final implemented topology showing the HQ switching infrastructure, redundant WAN, two branches, edge/ISP segment, DMZ and both wireless networks.*
+*Original screenshots from the external client. The ISP is simulated; these addresses do not expose a real internet service.*
 
-### Architecture
+### 5. Corporate and guest wireless
 
-- **Headquarters (HQ):** Router-on-a-Stick inter-VLAN routing, three interconnected switches, four departments, centralized server and two wireless access points.
-- **Branch offices:** Each branch uses a dedicated router, access switch and client subnet.
-- **WAN:** A triangular Layer 3 topology lets OSPF select an alternative path during a WAN link failure.
-- **Enterprise edge:** An edge router separates the internal network, ISP-facing interface and DMZ.
-- **Simulated internet:** An external client connected to the ISP router verifies outbound connectivity and inbound website access.
+Separate access points provide WPA2-PSK/AES wireless networks connected to distinct VLANs.
 
-See [Network Architecture](documentation/network-architecture.md) for interfaces, addressing, logical flows and switching design.
+| SSID | VLAN | Access Design |
+|---|---:|---|
+| ENTERPRISE-CORP | 80 | Authorized enterprise services, branch connectivity, and simulated internet |
+| ENTERPRISE-GUEST | 90 | DHCP and gateway connectivity; routed access to specified private enterprise networks denied; simulated internet permitted |
 
-## 4. IP addressing and VLAN segmentation
+Both wireless laptops obtained IPv4 addresses from the centralized DHCP service. Corporate connectivity and guest isolation were verified separately.
+
+## 📋 IP Addressing & VLAN Plan
 
 ### Headquarters
 
-| VLAN | Function | Subnet | Default gateway |
+| VLAN | Network / Purpose | Subnet | Gateway |
 |---:|---|---|---|
 | 10 | IT | 192.168.10.0/24 | 192.168.10.1 |
 | 20 | HR | 192.168.20.0/24 | 192.168.20.1 |
@@ -73,192 +146,188 @@ See [Network Architecture](documentation/network-architecture.md) for interfaces
 | 80 | Corporate Wi-Fi | 192.168.80.0/24 | 192.168.80.1 |
 | 90 | Guest Wi-Fi | 192.168.90.0/24 | 192.168.90.1 |
 | 99 | Management | 192.168.99.0/24 | 192.168.99.1 |
-| 100 | Edge Transit | 192.168.100.0/30 | HQ .1 / Edge .2 |
+| 100 | Edge Transit | 192.168.100.0/30 | HQ .1 / EDGE .2 |
 
-### Remote sites and external segments
+### Branches, WAN, and external networks
 
-| Segment | Subnet | Router / next hop |
+| Segment | Network | Endpoints / Gateway |
 |---|---|---|
 | Branch 1 LAN | 192.168.110.0/24 | 192.168.110.1 |
 | Branch 2 LAN | 192.168.120.0/24 | 192.168.120.1 |
+| HQ ↔ BR1 | 10.0.12.0/30 | HQ .1 / BR1 .2 |
+| HQ ↔ BR2 | 10.0.13.0/30 | HQ .1 / BR2 .2 |
+| BR1 ↔ BR2 | 10.0.23.0/30 | BR1 .1 / BR2 .2 |
 | DMZ | 192.168.70.0/24 | 192.168.70.1 |
-| Edge–ISP transit | 203.0.113.0/30 | ISP .1 / Edge .2 |
-| Simulated internet | 198.51.100.0/24 | 198.51.100.1 |
+| EDGE ↔ ISP | 203.0.113.0/30 | ISP .1 / EDGE .2 |
+| Simulated external LAN | 198.51.100.0/24 | 198.51.100.1 |
 
-### WAN addressing
+The external address ranges are reserved for documentation and are used only within the simulation.
 
-| Link | Network | Endpoint addresses |
+For complete addressing and routed-interface details, see [IP Addressing & VLANs](documentation/ip-addressing-and-vlans.md).
+
+## 🔐 Network Security & Access Control
+
+Instead of treating network segmentation as sufficient security, I applied explicit IPv4 traffic policies and tested permitted and denied communication.
+
+| Security Control | Implemented Policy |
+|---|---|
+| FINANCE_SECURITY | Deny Finance → Sales; permit remaining Finance-source traffic and DHCP requests |
+| SALES_SECURITY | Deny Sales → Management; permit remaining Sales-source traffic and DHCP requests |
+| GUEST_SECURITY | Permit DHCP and gateway echo; deny access to the specified 192.168.0.0/16 and 10.0.0.0/8 private destinations; permit remaining guest-source traffic |
+| DMZ_SECURITY | Deny DMZ-initiated traffic toward specified private networks; permit remaining DMZ-source traffic |
+| INTERNET_IN | Permit published HTTP/HTTPS ports, established TCP flag matching, and ICMP echo replies to the outside IP; deny remaining inbound traffic |
+| Secure switch administration | SSHv2 with local privileged authentication on HQ switches |
+| Access-layer hardening | Sticky MAC port security, restrict violation mode, PortFast, BPDU Guard, and shutdown of unused switch ports |
+
+**Important distinction:** These policies are directional, stateless IPv4 ACLs. They do not replace a production stateful firewall or a comprehensive zero-trust design.
+
+See [Implementation & Security](documentation/implementation-and-security.md) for the configuration phases, security boundaries, and policy limitations.
+
+## 🧪 Testing, Verification & Results
+
+I validated the network using endpoint tests, IOS operational output, routing tables, ACL counters, NAT translation tables, and deliberate link failures. Security tests include both positive and negative results — a blocked connection is a successful test when the policy requires it.
+
+| Test Scenario | Actual Observed Result | Status |
+|---|---|:---:|
+| HQ DHCP and departmental access | Clients obtain valid addresses and permitted traffic succeeds | ✅ Pass |
+| Internal DNS and HTTP | Server accessed using `hq-server.local` | ✅ Pass |
+| OSPF neighbor formation | Both HQ neighbors FULL; branch networks learned | ✅ Pass |
+| OSPF default-route propagation | Branches learn O*E2 via HQ | ✅ Pass |
+| WAN failover and recovery | Alternative route through BR1; final adjacency restored | ✅ Pass |
+| LACP EtherChannel | Po1(SU); both physical members marked (P) | ✅ Pass |
+| STP failover and restoration | Management ping 5/5 after convergence | ✅ Pass |
+| HQ and branch PAT | Outbound ICMP succeeds and translations are observed | ✅ Pass |
+| Public DMZ HTTP/HTTPS | External portal reached through static TCP translations | ✅ Pass |
+| DMZ → internal HQ server | 0/4 replies after ACL implementation | ✅ Pass |
+| Sales → Management | 0/4 replies, blocked as intended | ✅ Pass |
+| Finance → Sales | Blocked as intended | ✅ Pass |
+| Corporate Wi-Fi → branch and external client | 4/4 replies to verified destinations | ✅ Pass |
+| Guest Wi-Fi → HQ, corporate, and branch networks | Internal destinations denied | ✅ Pass |
+| Guest Wi-Fi → external client | 4/4 replies; PAT source confirmed | ✅ Pass |
+| Guest DNS resolution | DHCP delivers internal DNS, which is blocked by guest policy | ⚠️ Not established |
+
+The [complete verification matrix](documentation/testing-and-verification.md) contains **30 documented scenarios**: 29 recorded expected outcomes (including earlier implementation checks and intentional denies), with guest DNS explicitly recorded as not established.
+
+### Evidence: guest isolation and permitted external access
+
+| 🔒 Guest → Branch 1 | 🌐 Guest → Simulated Internet |
+|:---:|:---:|
+| ![Guest traffic to the branch network blocked](screenshots/08-wireless/guest-branch-isolation.png) | ![Guest traffic to simulated internet allowed](screenshots/08-wireless/guest-internet-access.png) |
+| **0/4 replies — denied** | **4/4 replies — permitted** |
+
+These paired tests demonstrate that the guest network is not merely connected: it follows the intended routed access policy.
+
+### Representative verification commands
+
+| Area | Cisco IOS / Client Commands |
+|---|---|
+| VLANs and trunks | `show vlan brief` · `show interfaces trunk` |
+| Switching redundancy | `show spanning-tree vlan 99` · `show etherchannel summary` |
+| Routing and interface state | `show ip interface brief` · `show ip route` · `show ip ospf neighbor` |
+| Security and NAT | `show access-lists` · `show ip nat translations` · `show ip nat statistics` |
+| Endpoint diagnostics | `ipconfig /all` · `ipconfig /renew` · `ping` |
+
+Additional original captures are organized in the [Screenshots folder](screenshots/).
+
+## 🛠️ Troubleshooting & Engineering Approach
+
+Some of the most valuable outcomes came from diagnosing problems rather than simply completing configurations. My process was to reproduce each symptom, inspect the relevant network layer, identify the cause, apply a targeted change, and then retest the original requirement.
+
+| Actual Issue | Diagnostic Finding | Resolution & Result |
 |---|---|---|
-| HQ — BR1 | 10.0.12.0/30 | HQ .1 / BR1 .2 |
-| HQ — BR2 | 10.0.13.0/30 | HQ .1 / BR2 .2 |
-| BR1 — BR2 | 10.0.23.0/30 | BR1 .1 / BR2 .2 |
+| Finance client could not renew DHCP | Inbound ACL did not permit initial DHCP discovery | Added the required DHCP exception; a valid address was assigned |
+| Sales client still failed DHCP | Missing VLANs on the active EtherChannel path; DHCP exception also needed | Aligned allowed VLAN lists on both LACP endpoints; DHCP and external access recovered |
+| Branch clients could not access the ISP | Branch routing table had no default route | Originated the HQ default through OSPF; ISP access and PAT succeeded |
+| Management backup path was incomplete | VLAN 99 was missing from one side of a trunk | Corrected the trunk allowance and verified alternate forwarding and recovery |
+| DMZ server could initially reach the internal server | No restriction on DMZ-initiated traffic yet | Applied the DMZ ACL; internal access was denied while published services remained available |
 
-The ISP-facing and external segments use documentation-only address ranges inside the simulator; they are not real public internet services.
+Each case reinforces a practical lesson: **a configured protocol or feature is not proof that the network works.** Effective troubleshooting requires understanding the end-to-end forwarding path and validating the impact of the correction.
 
-## 5. Implementation
+Read the [Troubleshooting Journal](documentation/troubleshooting.md) for the full symptom → diagnosis → correction → verification sequence.
 
-### 5.1 Switching and inter-VLAN routing
+## 🏆 Key Achievements & Skills Demonstrated
 
-IEEE 802.1Q trunks transport departmental VLANs between the HQ router and switches. Router-on-a-Stick subinterfaces provide each VLAN with its default gateway.
+By completing this project, I progressed from applying individual CCNA concepts to integrating them in one consistent network architecture.
 
-The switching topology incorporates redundant paths. SW1 is the STP root for the verified management and Sales VLANs. SW2 and SW3 use a two-member LACP EtherChannel (Port-channel 1), providing a logical aggregated link. STP prevents loops while allowing an alternative path to become active after a failure.
-
-A deliberate shutdown of the EtherChannel demonstrated STP reconvergence, restoration of management connectivity and recovery after the channel was re-enabled.
-
-### 5.2 Multi-site routing and resilience
-
-OSPFv2 process 1, area 0, exchanges routes across the three WAN links.
-
-| Router | OSPF router ID |
+| Competency | How I Demonstrated It |
 |---|---|
-| HQ router (Router1) | 1.1.1.1 |
-| BR1-R1 | 2.2.2.2 |
-| BR2-R1 | 3.3.3.3 |
+| Enterprise network design | Translated business requirements into a three-site segmented architecture |
+| Routing & switching | Configured and verified 802.1Q, Inter-VLAN Routing, OSPF, STP, and LACP |
+| Network resilience | Tested alternative forwarding paths and restored failed links |
+| Infrastructure services | Integrated centralized DHCP, DHCP relay, internal DNS, and web services |
+| Network security | Implemented directional ACLs, secure administration, port hardening, NAT/PAT, and DMZ access policies |
+| Wireless networking | Separated employee and guest access and verified routed isolation |
+| IT support and troubleshooting | Diagnosed DHCP, VLAN trunk, routing, and access-control faults through actual outputs |
+| Technical documentation | Organized the topology, IP plan, 11 configuration snapshots, test evidence, and operating notes |
 
-HQ originates its default route into OSPF, allowing both branches to reach the central edge without individual static default routes. Branch LAN routes are learned dynamically. WAN link failure and recovery were verified, and the final HQ-to-branch adjacencies returned to FULL.
+**Final outcome:** A working, downloadable Cisco Packet Tracer simulation that demonstrates multi-site connectivity, selected link resilience, shared services, controlled external access, and differentiated wireless access within the implemented scope.
 
-### 5.3 Centralized network services
+## 📌 Project Scope & Future Improvements
 
-HQ-SRV1 (192.168.60.10) provides:
+This project is a **functional educational simulation**, not a real corporate deployment or performance benchmark.
 
-- DHCP for HQ user VLANs and the two wireless VLANs.
-- DHCP relay using `ip helper-address` on the HQ router's client subinterfaces.
-- Internal DNS, including `hq-server.local`.
-- Internal HTTP and HTTPS services.
+- WAN and switching redundancy were verified for selected link failures, after convergence; zero downtime is not claimed.
+- The central HQ router, shared server, edge router, and ISP remain single points of failure.
+- Guest connectivity was verified by IP. Public DNS resolution was not established, and the internal DNS server is blocked by the guest policy.
+- The inbound internet ACL does not provide general UDP return handling or stateful firewall behavior.
+- Guest client-to-client isolation and comprehensive bidirectional security were not validated.
 
-The internal web service was accessed using its DNS name. DHCP troubleshooting also demonstrated the relationship between broadcast discovery, relay and inbound ACL rules.
+Potential extensions include dedicated guest DNS, redundant gateways and shared services, centralized logging and monitoring, and a stateful firewall policy. These are **future improvements**, not features already implemented.
 
-### 5.4 Enterprise edge, NAT/PAT and DMZ
+## 📂 Repository Structure
 
-The edge router translates internal IPv4 clients to its outside address (203.0.113.2) using PAT overload. A static default route toward the ISP provides simulated external connectivity; the edge has a return route toward internal enterprise networks.
+```text
+enterprise-multisite-network-lab/
+├── README.md
+├── COPYRIGHT.md
+├── .gitignore
+├── packet-tracer/
+│   └── enterprise-network.pkt
+├── configs/             # 11 redacted device configurations
+├── diagrams/
+│   └── network-topology.png
+├── documentation/
+│   ├── network-architecture.md
+│   ├── ip-addressing-and-vlans.md
+│   ├── implementation-and-security.md
+│   ├── testing-and-verification.md
+│   └── troubleshooting.md
+└── screenshots/         # 9 topic folders, 15 original captures
+```
 
-A dedicated routed DMZ hosts the public-facing web server at 192.168.70.10. Static TCP port translations expose HTTP (80) and HTTPS (443) through the edge's outside address rather than exposing the server's private address.
-
-Inbound internet ACLs restrict the permitted traffic, while a DMZ ingress ACL blocks traffic initiated from the DMZ toward the specified private enterprise and WAN networks.
-
-![Public web portal accessed from the simulated external client](screenshots/07-nat-and-dmz/public-http-portal.webp)
-
-*Actual external HTTP access to the corporate portal through static port forwarding.*
-
-### 5.5 Corporate and guest wireless
-
-Two wireless access points provide separate WPA2-PSK/AES networks:
-
-| SSID | VLAN | Intended access |
-|---|---:|---|
-| ENTERPRISE-CORP | 80 | Corporate network services, branch connectivity and simulated internet |
-| ENTERPRISE-GUEST | 90 | Simulated internet, with routed access to enterprise private networks denied |
-
-Corporate and guest laptops obtained addresses from the centralized DHCP server. Guest access was checked using both negative tests (internal destinations) and positive tests (simulated internet access).
-
-## 6. Network security
-
-| Control | Implemented behavior |
+| Resource | What You'll Find |
 |---|---|
-| Finance ACL | Blocks Finance traffic destined for Sales; allows other permitted traffic and DHCP |
-| Sales ACL | Blocks Sales traffic destined for Management; allows other permitted traffic and DHCP |
-| Guest ACL | Permits DHCP and gateway echo testing; blocks specified private networks; permits remaining guest-source traffic |
-| DMZ ACL | Blocks DMZ-initiated traffic toward the specified internal and WAN address ranges |
-| Internet ingress ACL | Permits published web ports, TCP packets with established flag matching and ICMP echo replies; denies other traffic |
-| Secure management | SSHv2 and local privileged administration on the HQ switches |
-| Access-layer hardening | Sticky MAC port security, restrict violation mode, PortFast, BPDU Guard and shutdown of unused ports |
+| [Packet Tracer Project](packet-tracer/enterprise-network.pkt) | Complete simulation file |
+| [Device Configurations](configs/) | Actual running configuration snapshots, with credentials and serial identifiers redacted |
+| [Network Architecture](documentation/network-architecture.md) | Device inventory, logical traffic flows, and interface mapping |
+| [Addressing & VLAN Plan](documentation/ip-addressing-and-vlans.md) | Detailed IP subnets, gateways, and VLAN assignments |
+| [Implementation & Security](documentation/implementation-and-security.md) | Deployment sequence and security policies |
+| [Testing & Verification](documentation/testing-and-verification.md) | Complete test matrix and observed outcomes |
+| [Troubleshooting Journal](documentation/troubleshooting.md) | Actual faults, investigation, resolution, and retesting |
+| [Screenshots](screenshots/) | Original verification evidence and topology captures |
 
-These controls represent the implemented IPv4 ACL-based policy, not a claim of a stateful firewall or comprehensive production security. See [Implementation & Security](documentation/implementation-and-security.md) for scope and limitations.
-
-## 7. Testing and verification
-
-The implementation was validated using end-device tests, Cisco IOS operational commands, NAT translations, ACL counters and deliberate link failures.
-
-| Test scenario | Observed result |
-|---|---|
-| HQ departmental connectivity and DHCP | Successful under the configured policies |
-| Internal DNS and HTTP access | Successful by hostname |
-| OSPF adjacency and branch routes | FULL adjacencies; branch networks learned |
-| HQ / branch access to simulated ISP | Successful; PAT translations observed |
-| OSPF WAN failover and recovery | Alternative path demonstrated; final adjacency restored |
-| LACP EtherChannel | Po1 in use; both members bundled |
-| Switching failover and recovery | Management ping successful after STP convergence |
-| Public DMZ HTTP/HTTPS | Static TCP translations and web access verified |
-| DMZ → internal server | Blocked after ACL implementation |
-| Finance → Sales | Blocked as designed |
-| Sales → Management | Blocked as designed |
-| Corporate Wi-Fi → branch and external client | Successful |
-| Guest Wi-Fi → HQ, corporate and branch networks | Blocked as designed |
-| Guest Wi-Fi → simulated external client | Successful; PAT translation confirmed |
-
-### Wireless policy evidence
-
-| Guest → branch network (denied) | Guest → simulated internet (allowed) |
-|---|---|
-| ![Guest ping to branch blocked](screenshots/08-wireless/guest-branch-isolation.png) | ![Guest ping to external client succeeds](screenshots/08-wireless/guest-internet-access.png) |
-| 0/4 replies | 4/4 replies |
-
-The paired tests demonstrate the intended routed guest-access policy rather than just connectivity.
-
-See the [Testing & Verification](documentation/testing-and-verification.md) for individual destinations, test conditions and observed outcomes.
-
-## 8. Troubleshooting scenarios
-
-Several configuration issues were identified during implementation and corrected through targeted diagnostics.
-
-| Problem | Root cause / finding | Resolution |
-|---|---|---|
-| Finance DHCP renewal failed | Inbound ACL did not permit initial DHCP discovery traffic | Added the required DHCP permit; client obtained an address |
-| Sales DHCP renewal failed | DHCP ACL issue and restricted VLANs on the active EtherChannel path | Allowed DHCP and aligned VLAN lists on both channel endpoints |
-| Branch clients could not reach the ISP | No default route learned at the branch | Originated the HQ default route through OSPF |
-| Management traffic lacked the direct backup path | VLAN 99 was missing from one side's trunk allowance | Aligned the trunk and verified STP failover and recovery |
-| DMZ could initially reach the internal server | DMZ-initiated traffic was not yet restricted | Applied the DMZ ACL and verified blocking |
-
-See [Troubleshooting Journal](documentation/troubleshooting.md) for the diagnostic method, corrections and retests.
-
-## 9. Results and professional value
-
-The lab demonstrates that a segmented multi-site architecture can support centralized services, resilient routing and switching, controlled external access and independent wireless policy domains within the implemented simulation.
-
-It also demonstrates operational skills beyond configuration: interpreting CLI output, identifying Layer 2 versus Layer 3 issues, validating ACL intent, preserving working configurations and retesting after changes.
-
-These capabilities are directly relevant to day-to-day infrastructure support, incident investigation, network changes and technical documentation.
-
-## 10. Scope and limitations
-
-- This is a **Cisco Packet Tracer simulation**, not a live enterprise deployment or a performance benchmark.
-- Redundancy covers selected WAN and switching links. The HQ router, central server, edge router and ISP are not independently redundant.
-- Failover was checked after protocol convergence; uninterrupted service and measured recovery-time guarantees are not claimed.
-- Guest access was verified by IP address. Public DNS resolution was not established; the DHCP-assigned internal DNS address is blocked by the guest policy.
-- The internet ingress ACL is intentionally limited. General-purpose UDP return traffic and stateful firewall behavior were not implemented or validated.
-- Guest segmentation is enforced for routed traffic; wireless client-to-client isolation and comprehensive bidirectional security were not validated.
-- The configuration text snapshots are extracted from the project with credentials and serial identifiers redacted. The original simulator file retains lab-only credentials; never reuse these in a real environment.
-
-## 11. Repository guide
-
-| File or folder | Purpose |
-|---|---|
-| [README.md](README.md) | Main project case study |
-| [packet-tracer/enterprise-network.pkt](packet-tracer/enterprise-network.pkt) | Complete, working Packet Tracer simulation |
-| [configs/](configs/) | Eleven actual device configuration snapshots with sensitive values redacted |
-| [diagrams/](diagrams/) | PNG capture of the final implemented topology |
-| [documentation/network-architecture.md](documentation/network-architecture.md) | Architecture, device inventory, interface mapping and logical flows |
-| [documentation/ip-addressing-and-vlans.md](documentation/ip-addressing-and-vlans.md) | Detailed IP addressing and VLAN plan |
-| [documentation/implementation-and-security.md](documentation/implementation-and-security.md) | Implementation phases and security policy |
-| [documentation/testing-and-verification.md](documentation/testing-and-verification.md) | Test scenarios, evidence and observed results |
-| [documentation/troubleshooting.md](documentation/troubleshooting.md) | Diagnostic scenarios and resolutions |
-| [screenshots/](screenshots/) | Original selected lab screenshots organized by project phase |
-| [COPYRIGHT.md](COPYRIGHT.md) | Project attribution and usage notice |
-
-## 12. How to open the lab
+## 🚀 How to Run the Lab
 
 1. Install Cisco Packet Tracer 9.0.1 or a compatible later version.
-2. Download [enterprise-network.pkt](packet-tracer/enterprise-network.pkt) using the file download option or download the repository ZIP.
+2. Download the [enterprise-network.pkt](packet-tracer/enterprise-network.pkt) file or download the repository as a ZIP.
 3. Open the file in Cisco Packet Tracer and select Logical Workspace.
-4. Allow the simulator's interfaces and routing/switching protocols to converge.
-5. Follow the [Testing & Verification](documentation/testing-and-verification.md) document to reproduce selected checks.
-6. Keep a separate working copy if you intentionally shut down links or change configurations.
+4. Allow the routing and switching protocols to converge.
+5. Follow the [Testing & Verification](documentation/testing-and-verification.md) guide to reproduce selected tests.
+6. Use a separate copy before testing deliberate link failures or changing configurations.
 
-The supplied project is the previously organized, operational simulation, with the internal settings preserved. It is provided for educational review. The plain-text configuration snapshots have redacted values and are not intended to be pasted as complete executable configurations.
-
-**Security note:** the simulation retains original lab-only credentials. Do not use them in real systems or attach production data to the lab.
+> **Lab security notice:** The original simulator contains lab-only credentials. The text configuration snapshots redact sensitive values and are intended as documentation, not paste-ready configurations. Never reuse lab credentials in production systems.
 
 ---
 
-**Designed, implemented, tested and documented by Mohamed Al-Hosein.**  
-© 2026 Mohamed Al-Hosein.
+## 👤 About the Author
+
+**Eng. Mohamed Al-Hosein**  
+Computer Engineering graduate | IT Support Specialist | Cisco CCNA® Certified | SCE-Accredited Computer Engineer
+
+I am interested in IT Infrastructure, Networking, IT Support, and Systems Administration. I use hands-on projects like this one to strengthen my technical knowledge, develop structured problem-solving skills, and demonstrate practical engineering capability through reproducible work.
+
+[🌐 Professional Portfolio](https://malhosein.github.io/portfolio/) · [GitHub Profile](https://github.com/malhosein)
+
+*Designed, implemented, tested, and documented by Mohamed Al-Hosein.*
+
+© 2026 Mohamed Al-Hosein · [Copyright & Attribution](COPYRIGHT.md)
