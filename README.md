@@ -322,6 +322,7 @@ enterprise-multisite-network-lab/
 ## 👤 About the Author
 
 **Eng. Mohamed Al-Hosein**
+
 IT Support Specialist | CCNA® Certified | SCE-Accredited Computer Engineer
 
 A Computer Engineer and IT Support Specialist with hands-on experience in IT infrastructure, network operations, technical support, and system troubleshooting. My professional focus is on designing, implementing, securing, and maintaining reliable IT environments.
