@@ -302,7 +302,7 @@ Potential extensions include dedicated guest DNS, redundant gateways and shared 
 ## 📂 Repository Structure
 
 ```text
-enterprise-multisite-network-lab/
+Enterprise-Multisite-Network-lab/
 ├── README.md
 ├── COPYRIGHT.md
 ├── .gitignore
