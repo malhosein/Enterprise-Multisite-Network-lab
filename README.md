@@ -6,7 +6,7 @@ A hands-on Cisco Packet Tracer project built to demonstrate practical skills in 
 
 **Designed, implemented, tested, and documented by Eng. Mohamed Al-Hosein**  
 IT Support Specialist | CCNA® Certified | SCE-Accredited Computer Engineer  
-[Professional Portfolio](https://malhosein.github.io/portfolio/) · [GitHub](https://github.com/malhosein)
+[Professional Portfolio](https://malhosein.github.io/portfolio.html) · [GitHub](https://github.com/malhosein)
 
 `Cisco Packet Tracer` · `Cisco IOS` · `Routing & Switching` · `Network Security` · `IT Infrastructure`
 
@@ -44,6 +44,10 @@ IT Support Specialist | CCNA® Certified | SCE-Accredited Computer Engineer
   <a href="https://malhosein.github.io/Enterprise-Multisite-Network-lab/media/?lang=ar"><img src="media/watch-ar.png" alt="Watch in Arabic with English subtitles" width="245"></a>
   &nbsp;
   <a href="https://malhosein.github.io/Enterprise-Multisite-Network-lab/media/?lang=en"><img src="media/watch-en.png" alt="Watch in English with Arabic subtitles" width="245"></a>
+</p>
+
+<p align="center">
+  🖼️ <a href="media/slides/README.md"><strong>View all 18 presentation slides (4K PNG)</strong></a>
 </p>
 
 ---
@@ -317,7 +321,12 @@ Enterprise-Multisite-Network-lab/
 │   ├── implementation-and-security.md
 │   ├── testing-and-verification.md
 │   └── troubleshooting.md
-└── screenshots/         # 9 topic folders, 88 original captures
+├── screenshots/         # 9 topic folders, 88 original captures
+└── media/               # Bilingual demo and presentation slides
+    ├── index.html       # Video player
+    ├── demo-ar.mp4
+    ├── demo-en.mp4
+    └── slides/          # 18 original 4K PNG slides and gallery
 ```
 
 | Resource | What You'll Find |
@@ -330,6 +339,8 @@ Enterprise-Multisite-Network-lab/
 | [Testing & Verification](documentation/testing-and-verification.md) | Complete test matrix and observed outcomes |
 | [Troubleshooting Journal](documentation/troubleshooting.md) | Actual faults, investigation, resolution, and retesting |
 | [Screenshots](screenshots/README.md) | Original verification evidence and topology captures |
+| [Project Demo](https://malhosein.github.io/Enterprise-Multisite-Network-lab/media/) | Arabic and English narrated walkthrough |
+| [Presentation Slides](media/slides/README.md) | 18 original 4K slide images with chapter timestamps |
 
 ## 🚀 How to Run the Lab
 
@@ -353,7 +364,7 @@ A Computer Engineer and IT Support Specialist with hands-on experience in IT inf
 
 I combine engineering knowledge with practical problem-solving skills, with a strong commitment to network reliability, operational efficiency, infrastructure security, and continuous professional development.
 
-[🌐 Professional Portfolio](https://malhosein.github.io/portfolio/) · [GitHub Profile](https://github.com/malhosein)
+[🌐 Professional Portfolio](https://malhosein.github.io/portfolio.html) · [GitHub Profile](https://github.com/malhosein)
 
 *Designed, implemented, tested, and documented by Mohamed Al-Hosein.*
 
