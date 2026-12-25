@@ -38,7 +38,7 @@ a{color:inherit;text-decoration:none}button,select{font:inherit;color:inherit}bu
 
 .navlink{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:12px;white-space:nowrap;padding:8px 9px;border:1px solid var(--line);border-radius:8px}
 
-.navlink:hover,.download:hover{color:var(--accent);border-color:var(--accent)}.navlink svg{width:13px;height:13px;stroke:currentColor;fill:none}
+.navlink:hover{color:var(--accent);border-color:var(--accent)}.navlink svg{width:13px;height:13px;stroke:currentColor;fill:none}
 
 main{min-width:0;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr);gap:12px}
 
@@ -89,10 +89,6 @@ main{min-width:0;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr)
 .status{display:flex;align-items:center;gap:6px;color:var(--muted);min-width:0}
 
 .status-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}.status[data-error=true] .status-dot{background:#ffb5ad}.status[data-error=true]{color:#ffcec7}
-
-.download{display:inline-flex;align-items:center;gap:5px;color:var(--blue);font-weight:700;white-space:nowrap}
-
-.download svg{width:14px;height:14px;fill:none;stroke:currentColor}
 
 .chapters{display:grid;grid-template-rows:auto minmax(0,1fr);gap:8px;padding:13px 10px}
 
@@ -248,7 +244,7 @@ main{gap:5px}.intro h1{font-size:17px;margin:0}
 
 </div>
 
-<div class="video-wrap" id="video-wrap"><video id="demo" controls playsinline preload="metadata" poster="thumbnail.jpg" src="demo-ar.mp4" aria-label="Enterprise network project walkthrough">Your browser does not support video playback. <a href="demo-ar.mp4">Download Arabic video</a> or <a href="demo-en.mp4">download English video</a>.</video>
+<div class="video-wrap" id="video-wrap"><video id="demo" controls controlslist="nodownload" playsinline preload="metadata" poster="thumbnail.jpg" src="demo-ar.mp4" aria-label="Enterprise network project walkthrough">Your browser does not support video playback.</video>
 
 <button class="play-overlay" id="play-overlay" type="button" aria-label="Play video"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M6 3.8 24 14 6 24.2Z"/></svg></button></div>
 
@@ -256,11 +252,9 @@ main{gap:5px}.intro h1{font-size:17px;margin:0}
 
 <div class="status" id="status" role="status" aria-live="polite"><span class="status-dot"></span><span id="status-text">Ready to play</span></div>
 
-<a class="download" id="download" href="demo-ar.mp4" download="Enterprise-Network-Demo-AR.mp4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="download-text">Download video</span></a>
-
 </div>
 
-<noscript><p class="noscript">Arabic version is available above. <a href="demo-en.mp4">Watch the English version here.</a></p></noscript>
+<noscript><p class="noscript">Arabic version is available above. Enable JavaScript to switch narration language.</p></noscript>
 
 </section>
 
@@ -272,7 +266,7 @@ main{gap:5px}.intro h1{font-size:17px;margin:0}
 
 <div><div class="author">Eng.Mohamed Al-Hosein</div><div class="author-meta">IT Support Specialist · CCNA® Certified · SCE-Accredited Computer Engineer</div></div>
 
-<div class="actions"><a class="button secondary" id="portfolio" href="https://malhosein.github.io/portfolio.html">Portfolio</a></div>
+<div class="actions"><a class="button secondary" id="portfolio" href="https://malhosein.github.io/portfolio/">Portfolio</a></div>
 
 </div>
 
@@ -288,17 +282,17 @@ main{gap:5px}.intro h1{font-size:17px;margin:0}
 
 const config={
 
-ar:{src:"demo-ar.mp4",download:"Enterprise-Network-Demo-AR.mp4",times:[0,3.57,9.85,13.27,19.08,23.90,30.62,35.93,40.81,44.74,51.17,57.30,60.11,62.57,65.07,71.25,77.39,86.75,90.44]},
+ar:{src:"demo-ar.mp4",times:[0,3.57,9.85,13.27,19.08,23.90,30.62,35.93,40.81,44.74,51.17,57.30,60.11,62.57,65.07,71.25,77.39,86.75,90.44]},
 
-en:{src:"demo-en.mp4",download:"Enterprise-Network-Demo-EN.mp4",times:[0,3.86,9.15,12.58,19.63,24.60,31.58,36.56,40.58,44.0,50.62,56.30,59.96,63.25,67.12,72.01,78.18,87.44,91.40]}
+en:{src:"demo-en.mp4",times:[0,3.86,9.15,12.58,19.63,24.60,31.58,36.56,40.58,44.0,50.62,56.30,59.96,63.25,67.12,72.01,78.18,87.44,91.40]}
 
 };
 
 const i18n={
 
-ar:{title:"مختبر شبكة مؤسسية متعددة المواقع",description:"عرض عملي لتصميم الشبكات المؤسسية وتأمينها والتحقق من نتائج الاختبارات.",quality:"4K UHD · عرض المشروع",selection:"لغة الصوت والترجمة",details:"صوت عربي · ترجمة إنجليزية",ready:"جاهز للتشغيل",loading:"جاري تبديل اللغة…",error:"تعذّر تشغيل الفيديو. يمكنك تنزيل النسخة مباشرة.",download:"تنزيل الفيديو",chapters:"فصول الفيديو",portfolio:"الملف الشخصي",repository:"GitHub",play:"تشغيل الفيديو",labels:["سيناريو الشركة والتحدي","من الخبرة إلى التصميم","تقسيم الشبكة VLANs","التوجيه والاعتمادية","الأمان وDMZ","اختبارات التحقق","الأدلة والتوثيق","استكشاف المشروع"]},
+ar:{title:"مختبر شبكة مؤسسية متعددة المواقع",description:"عرض عملي لتصميم الشبكات المؤسسية وتأمينها والتحقق من نتائج الاختبارات.",quality:"4K UHD · عرض المشروع",selection:"لغة الصوت والترجمة",details:"صوت عربي · ترجمة إنجليزية",ready:"جاهز للتشغيل",loading:"جاري تبديل اللغة…",error:"تعذّر تشغيل الفيديو. حاول تحديث الصفحة أو إعادة تشغيل الفيديو.",chapters:"فصول الفيديو",portfolio:"الملف الشخصي",repository:"GitHub",play:"تشغيل الفيديو",labels:["سيناريو الشركة والتحدي","من الخبرة إلى التصميم","تقسيم الشبكة VLANs","التوجيه والاعتمادية","الأمان وDMZ","اختبارات التحقق","الأدلة والتوثيق","استكشاف المشروع"]},
 
-en:{title:"Enterprise Multi-Site Network Lab",description:"A practical walkthrough of enterprise network design, security and verification.",quality:"4K UHD · Project demo",selection:"Audio & captions",details:"English audio · Arabic captions",ready:"Ready to play",loading:"Switching narration…",error:"Unable to play this video. Download it directly instead.",download:"Download video",chapters:"Chapters",portfolio:"Portfolio",repository:"GitHub",play:"Play video",labels:["Company scenario & challenge","Experience to implementation","VLAN segmentation","Routing & resilience","Security & DMZ","Verification & failover","Evidence & documentation","Explore the project"]}
+en:{title:"Enterprise Multi-Site Network Lab",description:"A practical walkthrough of enterprise network design, security and verification.",quality:"4K UHD · Project demo",selection:"Audio & captions",details:"English audio · Arabic captions",ready:"Ready to play",loading:"Switching narration…",error:"Unable to play this video. Try refreshing the page or playing again.",chapters:"Chapters",portfolio:"Portfolio",repository:"GitHub",play:"Play video",labels:["Company scenario & challenge","Experience to implementation","VLAN segmentation","Routing & resilience","Security & DMZ","Verification & failover","Evidence & documentation","Explore the project"]}
 
 };
 
@@ -374,11 +368,9 @@ byId("intro").dir=lang==="ar"?"rtl":"ltr";
 
 byId("chapters").dir=lang==="ar"?"rtl":"ltr";
 
-for(const [id,key] of Object.entries({title:"title",description:"description",quality:"quality","select-label":"selection",details:"details","download-text":"download","chapters-title":"chapters",portfolio:"portfolio",repository:"repository"}))byId(id).textContent=l[key];
+for(const [id,key] of Object.entries({title:"title",description:"description",quality:"quality","select-label":"selection",details:"details","chapters-title":"chapters",portfolio:"portfolio",repository:"repository"}))byId(id).textContent=l[key];
 
 buttons.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lang===lang)));
-
-const link=byId("download");link.href=config[lang].src;link.download=config[lang].download;
 
 const list=byId("chapter-list");list.replaceChildren();chapterSelect.replaceChildren();updateOverlay();
 
