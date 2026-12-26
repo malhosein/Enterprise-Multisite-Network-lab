@@ -10,7 +10,7 @@ IT Support Specialist | CCNA® Certified | SCE-Accredited Computer Engineer
 
 `Cisco Packet Tracer` · `Cisco IOS` · `Routing & Switching` · `Network Security` · `IT Infrastructure`
 
-**[📥 Download the Packet Tracer Project](packet-tracer/enterprise-network.pkt)** | [📚 Technical Documentation](documentation/) | [🧪 Verification Results](documentation/testing-and-verification.md)
+**[📥 Download the Packet Tracer Project](packet-tracer/enterprise-network.pkt)** | [📚 Technical Documentation](https://malhosein.github.io/Enterprise-Multisite-Network-lab/documentation/) | [🧪 Verification Results](documentation/testing-and-verification.md)
 
 ---
 
@@ -47,7 +47,7 @@ IT Support Specialist | CCNA® Certified | SCE-Accredited Computer Engineer
 </p>
 
 <p align="center">
-  🖼️ <a href="media/slides/README.md"><strong>View all 18 presentation slides (4K PNG)</strong></a>
+  🖼️ <a href="https://malhosein.github.io/Enterprise-Multisite-Network-lab/media/slides/"><strong>View all 18 presentation slides (4K PNG)</strong></a>
 </p>
 
 ---
@@ -316,6 +316,7 @@ Enterprise-Multisite-Network-lab/
 ├── diagrams/
 │   └── network-topology.png
 ├── documentation/
+│   ├── README.md          # Documentation index
 │   ├── network-architecture.md
 │   ├── ip-addressing-and-vlans.md
 │   ├── implementation-and-security.md
@@ -340,7 +341,7 @@ Enterprise-Multisite-Network-lab/
 | [Troubleshooting Journal](documentation/troubleshooting.md) | Actual faults, investigation, resolution, and retesting |
 | [Screenshots](screenshots/README.md) | Original verification evidence and topology captures |
 | [Project Demo](https://malhosein.github.io/Enterprise-Multisite-Network-lab/media/) | Arabic and English narrated walkthrough |
-| [Presentation Slides](media/slides/README.md) | 18 original 4K slide images with chapter timestamps |
+| [Presentation Slides](https://malhosein.github.io/Enterprise-Multisite-Network-lab/media/slides/) | 18 original 4K slide images with chapter timestamps |
 
 ## 🚀 How to Run the Lab
 
